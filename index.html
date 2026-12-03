@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نُطق AI | Nutq AI</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 role=%22img%22 aria-label=%22%D9%86%D9%8F%D8%B7%D9%82 AI%22%3E %3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2363b0ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%232a6ff0%22/%3E%3C/linearGradient%3E%3C/defs%3E %3Crect width=%22120%22 height=%22120%22 rx=%2232%22 fill=%22url%28%23g%29%22/%3E %3Cg fill=%22%23fff%22%3E %3Crect x=%2230%22 y=%2258%22 width=%2260%22 height=%2242%22 rx=%2221%22/%3E %3Crect x=%2233%22 y=%2242%22 width=%2211%22 height=%2232%22 rx=%225.5%22/%3E %3Crect x=%2247%22 y=%2230%22 width=%2211%22 height=%2244%22 rx=%225.5%22/%3E %3Crect x=%2261%22 y=%2227%22 width=%2211%22 height=%2247%22 rx=%225.5%22/%3E %3Crect x=%2275%22 y=%2236%22 width=%2211%22 height=%2238%22 rx=%225.5%22/%3E %3Crect x=%2216%22 y=%2260%22 width=%2211%22 height=%2228%22 rx=%225.5%22 transform=%22rotate%28-32 21.5 74%29%22/%3E %3C/g%3E %3Cpath d=%22M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z%22 fill=%22%232f7bf5%22/%3E %3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-linecap=%22round%22 stroke-width=%224%22 opacity=%22.75%22%3E %3Cpath d=%22M95 42q6 9 0 18%22/%3E%3Cpath d=%22M103 35q11 16 0 32%22/%3E %3C/g%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -61,48 +62,85 @@ h1{font-size:clamp(2.6rem,7vw,3.6rem);font-weight:800;line-height:1.2}
 .ft b{color:var(--tx);font-weight:600}
 .ft small{display:block;font-size:.74rem;margin-top:2px}
 
-/* camera screen: full-screen immersive */
-#live{position:fixed;inset:0;z-index:10;display:block;min-height:0;height:100vh;height:100dvh;background:#05070c;overflow:hidden;color:#fff}
-.cam{position:absolute;inset:0;background:#05070c}
+/* camera screen: ChatGPT-Live style */
+#live{--lbg:#0a0c13;--fg:#f5f7fb;--fg2:rgba(245,247,251,.62);--gl:rgba(255,255,255,.08);--gb:rgba(255,255,255,.14);--gs:rgba(0,0,0,.35);
+ position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:stretch;height:100vh;height:100dvh;overflow:hidden;color:var(--fg);
+ background:radial-gradient(70% 38% at 50% 0,rgba(124,108,240,.2),transparent 70%),var(--lbg);transition:background .3s,color .3s}
+body[data-theme=light] #live{--lbg:#e8ebf0;--fg:#0f172a;--fg2:rgba(15,23,42,.6);--gl:rgba(255,255,255,.66);--gb:rgba(15,23,42,.1);--gs:rgba(15,23,42,.1)}
+body[data-theme=dark] .modal{--bg:#0f131b;--card:#171c26;--bd:#2a3140;--tx:#eef2f8;--mut:#9aa6b8;--ac2:rgba(66,133,244,.16)}
+.glass{background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 8px 28px var(--gs)}
+.dk{background:rgba(14,17,26,.5);border:1px solid rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4)}
+svg.i,.ic svg,.vb svg,.db svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 4px}
+.g{display:flex;gap:8px}.g.s{justify-self:start}.g.e{justify-self:end}
+.ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--fg);transition:transform .15s,background .2s}
+.ic svg{width:20px;height:20px}
+.ic:hover{filter:brightness(1.15)}.ic:active,.db:active,.vb:active{transform:scale(.9)}
+.ic .i-off,.ic.off .i-on{display:none}.ic.off .i-off{display:block}.ic.off{opacity:.65}
+.t-sun{display:none}body[data-theme=light] .t-sun{display:block}body[data-theme=light] .t-moon{display:none}
+.orbw{display:flex;flex-direction:column;align-items:center;gap:4px}
+.orb{position:relative;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,#a9c9ff 18%,#7c6cf0 55%,#d96570 100%);box-shadow:0 0 22px rgba(124,108,240,.6);animation:breathe 3.2s ease-in-out infinite;transition:box-shadow .3s}
+.orb:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(124,108,240,.65);opacity:0}
+.orb.pulse:after,.orb.talk:after{animation:ripple 1s ease-out infinite}
+.orb.hand{box-shadow:0 0 26px rgba(74,222,128,.75)}
+.orb.think{animation:think .8s ease-in-out infinite alternate}
+.orb.talk{animation:talk .45s ease-in-out infinite alternate}
+@keyframes breathe{50%{transform:scale(1.07)}}
+@keyframes ripple{from{transform:scale(.9);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@keyframes think{from{transform:scale(.85);filter:hue-rotate(0)}to{transform:scale(1.12);filter:hue-rotate(60deg)}}
+@keyframes talk{from{transform:scale(.95)}to{transform:scale(1.18)}}
+.orbl{font:500 .64rem 'Inter',sans-serif;color:var(--fg2);direction:ltr}.orbl.off{color:#f59e0b}
+
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 14px}
+.vp{position:relative;height:100%;max-width:100%;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#05070c;box-shadow:0 18px 50px var(--gs),0 0 0 1px var(--gb);color:#fff}
+@media(min-width:820px) and (orientation:landscape){.vp{aspect-ratio:4/3;max-width:min(100%,920px)}}
+.cam{position:absolute;inset:0}
 .cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-#frame{position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.4;transition:opacity .8s ease}
+.vp.rear video,.vp.rear canvas{transform:none}
+#frame,#frame:before,#frame:after{border-radius:28px}
+#frame{position:absolute;inset:0;pointer-events:none;z-index:20;opacity:.35;transition:opacity .8s ease}
 #frame.on{opacity:1;transition:opacity .15s ease}
-.ov{position:absolute;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(5,7,12,.94)}
-.ov h2{font-size:1.15rem;font-weight:700}
-.ov p{color:rgba(255,255,255,.7);max-width:420px;margin:4px auto 16px;font-size:.92rem}
+.ov{position:absolute;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:24px;background:rgba(5,7,12,.92)}
+.ov h2{font-size:1.1rem;font-weight:700}
+.ov p{color:rgba(255,255,255,.7);max-width:380px;margin:4px auto 16px;font-size:.9rem}
 .spin{width:26px;height:26px;border:3px solid rgba(255,255,255,.2);border-top-color:#8ab4f8;border-radius:50%;margin:0 auto 14px;animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-
-.glass{background:rgba(18,20,30,.42);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 8px 32px rgba(0,0,0,.28)}
-.hud{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));left:0;right:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 14px;pointer-events:none}
-.pill{display:flex;gap:12px;align-items:flex-start;width:min(100%,560px);border-radius:26px;padding:12px 18px 12px 14px}
-.av{flex:none;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:16px}
-.msg{flex:1;min-width:0}
-.msg small{color:rgba(255,255,255,.65);font-size:.74rem}
-#tAr{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:700;line-height:1.3;min-height:1.3em}
-#tEn{font-size:.98rem;color:rgba(255,255,255,.72);min-height:1.5em}
+.vb{position:absolute;bottom:14px;z-index:30;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;transition:transform .15s,background .2s}
+.vb svg{width:21px;height:21px}
+#flash{left:14px}#flip{right:14px}
+.vb.on{background:#facc15;color:#111;border-color:#facc15}
+.subs{position:absolute;z-index:30;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 140px);max-width:440px;border-radius:22px;padding:8px 14px;text-align:center}
+#tAr{font-size:clamp(1.15rem,4.4vw,1.7rem);font-weight:800;line-height:1.3}
+#tEn{font-size:.82rem;color:rgba(255,255,255,.72)}
 .pop{animation:pop .45s ease both}
 @keyframes pop{from{opacity:0;transform:translateY(8px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
-.conf{display:flex;align-items:center;gap:10px;margin-top:6px;direction:ltr;font:500 .72rem 'Inter',sans-serif;color:rgba(255,255,255,.65)}
-.conf div{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+.conf{display:flex;align-items:center;gap:8px;margin-top:3px;direction:ltr;font:500 .68rem 'Inter',sans-serif;color:rgba(255,255,255,.65)}
+.conf div{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
 .conf i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
-.conf b{color:#fff;min-width:34px;text-align:right}
-.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
-.dock{position:absolute;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px calc(10px + env(safe-area-inset-bottom,0px));pointer-events:none}
-.dock>*{pointer-events:auto}
-.credit{font-size:.7rem;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.7);text-align:center;line-height:1.4}
-.credit .en{display:inline}
-.bar{display:flex;gap:4px;padding:6px;border-radius:999px;max-width:100%}
-.cb{display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:transparent;color:#fff;border-radius:999px;padding:9px 16px;transition:background .15s,filter .15s;min-width:0}
-.cb:hover{background:rgba(255,255,255,.14)}
-.cb:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.cb svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.cb .lb{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;font-weight:700;font-size:.88rem;text-align:start}
-.cb small{font:500 .68rem 'Inter',sans-serif;opacity:.7;direction:ltr}
-.cb.main{background:var(--grad);box-shadow:0 4px 18px rgba(124,108,240,.45)}
-.cb.main:hover{filter:brightness(1.12)}
-.cb .i-off{display:none}.cb.off .i-on{display:none}.cb.off .i-off{display:block}.cb.off{opacity:.78}
-body.cam-on .toast{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.conf b{color:#fff;min-width:32px;text-align:right}
+.gem{position:absolute;z-index:30;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:flex-start;border-radius:20px;padding:10px 14px;color:#fff;border:1.5px solid transparent;background:linear-gradient(rgba(14,17,26,.84),rgba(14,17,26,.84)) padding-box,linear-gradient(90deg,#4285f4,#9b72cb,#d96570) border-box;box-shadow:0 0 24px rgba(124,108,240,.45);animation:gp 2.4s ease-in-out infinite}
+@keyframes gp{50%{box-shadow:0 0 38px rgba(66,133,244,.55)}}
+.av{flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:14px}
+.msg{flex:1;min-width:0}.msg small{color:rgba(255,255,255,.65);font-size:.72rem}
+#gemRef{font-size:1rem;font-weight:700;line-height:1.45}#gemRep{font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.5}
+
+.sent{align-self:center;display:flex;align-items:center;width:min(calc(100% - 28px),560px);min-height:38px;border-radius:999px;padding:4px 14px}
+#sentW{flex:1;min-width:0;display:flex;gap:6px;overflow:hidden;align-items:center;justify-content:center}
+.w{flex:none;font-size:.84rem;font-weight:700;padding:2px 11px;border-radius:999px;background:var(--gl);border:1px solid var(--gb)}
+.ph{font-size:.76rem;color:var(--fg2);white-space:nowrap}
+.sx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:.8rem}
+.dock{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,5vw,30px);padding:10px 12px 2px}
+.di{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.66rem;color:var(--fg2);font-weight:600}
+.db{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--fg);transition:transform .15s,filter .2s}
+.db svg{width:24px;height:24px}.db:hover{filter:brightness(1.15)}
+.db.ai{width:64px;height:64px;color:#fff;border:0;background:var(--grad);box-shadow:0 6px 22px rgba(124,108,240,.5)}
+.db.ai svg{fill:currentColor;stroke-width:1}
+.db .i-off,.db.off .i-on{display:none}.db.off .i-off{display:block}.db.off{opacity:.6}
+#speak.auto:after{content:"";position:absolute;top:6px;inset-inline-end:6px;width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px var(--lbg)}
+.sig{text-align:center;font-size:.68rem;color:var(--fg2);padding:6px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+body.cam-on .toast{bottom:auto;top:calc(72px + env(safe-area-inset-top,0px))}
+@media(max-height:520px){.sent,.sig,.di span,.orbl{display:none}.db{width:46px;height:46px}.db.ai{width:52px;height:52px}}
 
 .ref{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .r{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:10px 4px;text-align:center;transition:.2s}
@@ -111,31 +149,25 @@ body.cam-on .toast{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 .r small{display:block;font:400 .68rem 'Inter',sans-serif;color:rgba(255,255,255,.65)}
 .r.act{border-color:#9b72cb;background:rgba(155,114,203,.3);box-shadow:0 0 0 3px rgba(155,114,203,.25);transform:translateY(-2px)}
 
-/* sentence builder + Gemini card */
-.sent{display:flex;align-items:center;gap:8px;width:min(100%,560px);padding:5px 6px 5px 14px;border-radius:999px;min-height:42px}
-#sentW{flex:1;min-width:0;display:flex;gap:6px;overflow:hidden;align-items:center}
-.w{flex:none;font-size:.86rem;font-weight:700;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.14)}
-.ph{font-size:.78rem;color:rgba(255,255,255,.6);white-space:nowrap}
-.sx{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:.8rem}
-.sx:hover{background:rgba(255,255,255,.26)}
-.gem{display:flex;gap:12px;align-items:flex-start;width:min(100%,560px);border-radius:24px;padding:12px 16px;border:1.5px solid transparent;background:linear-gradient(rgba(18,20,30,.78),rgba(18,20,30,.78)) padding-box,linear-gradient(90deg,#4285f4,#9b72cb,#d96570) border-box;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 0 28px rgba(124,108,240,.45);animation:gp 2.4s ease-in-out infinite}
-@keyframes gp{50%{box-shadow:0 0 40px rgba(66,133,244,.55)}}
-#gemRef{font-size:1.15rem;font-weight:700;line-height:1.45}
-#gemRep{font-size:.95rem;color:rgba(255,255,255,.8);line-height:1.5;margin-top:2px}
-.cb.ai{box-shadow:inset 0 0 0 1.5px rgba(155,114,203,.9)}
-.cb.ai .sp{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cb.ai svg{fill:currentColor;stroke-width:1}
-
-/* top smart bar */
-.topbar{display:flex;align-items:center;gap:10px;width:min(100%,560px);min-height:46px;padding:6px 14px 6px 6px;border-radius:999px;background:rgba(12,15,26,.66)}
-.stat{flex:none;display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap;border:1.5px solid transparent;background:linear-gradient(rgba(18,20,30,.7),rgba(18,20,30,.7)) padding-box,var(--grad) border-box;box-shadow:0 0 14px rgba(124,108,240,.5);animation:gp 2.4s ease-in-out infinite}
-.stat .sp{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:.95rem}
-.stat.hand .sp{background:none;color:#4ade80}
-.dot{flex:none;color:rgba(255,255,255,.45)}
-.tick{flex:1;min-width:0;font-size:.82rem;line-height:1.45;color:#F8FAFC;text-align:start;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:opacity .25s}
-.tick .en{display:inline;font-size:.74rem;color:rgba(248,250,252,.68)}
-@media(max-width:520px){.tick .en{display:none}.topbar{gap:8px;padding-left:10px}}
-@media(max-width:430px){.cb{padding:8px 3px}.cb .lb{font-size:.62rem}.cb svg{width:18px;height:18px}}
+/* chat bottom sheet */
+.modal.bs{place-items:end center;padding:0}
+.sheet.chat{display:flex;flex-direction:column;width:100%;max-width:620px;height:min(80dvh,660px);border-radius:26px 26px 0 0;animation:up .3s ease both}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:820px){.modal.bs{place-items:center;padding:16px}.sheet.chat{border-radius:26px}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chips button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 14px;font-size:.82rem;font-weight:700;transition:transform .15s}
+.chips button:active{transform:scale(.94)}
+.log{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0 8px}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.95rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+.m.u{align-self:flex-start;background:var(--ac);border-color:var(--ac);color:#fff}
+.m.a{align-self:flex-end}.m.dim{opacity:.6}
+.mr{font-weight:800;margin-bottom:2px}.mn{font-size:.72rem;color:var(--mut)}
+.msp{display:block;margin-top:6px;border:0;background:var(--ac2);color:var(--ac);border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:700}
+.crow{display:flex;gap:8px;align-items:flex-end;padding-top:6px}
+#cIn{flex:1;min-height:46px;max-height:120px;resize:none;border:1.5px solid var(--bd);border-radius:22px;background:var(--card);color:var(--tx);font:inherit;font-size:1rem;padding:10px 16px;outline:0}
+#cIn:focus{border-color:var(--ac)}
+#cGo{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;display:grid;place-items:center}
+#cGo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
 /* guide modal */
 .modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(15,23,42,.35);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
@@ -154,47 +186,21 @@ body.cam-on .toast{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 @media(max-width:520px){.r span{font-size:.7rem}.r em{font-size:1.5rem}.cb{flex-direction:column;gap:3px;padding:8px 10px}.cb .lb{align-items:center;font-size:.72rem}.cb small{display:none}.cb svg{width:20px;height:20px}.bar{width:100%;justify-content:space-between}.cb{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ===== clean camera layout: centre stays clear ===== */
-.hud{top:calc(12px + env(safe-area-inset-top,0px));gap:6px;padding:0 10px}
-.dock{gap:8px;padding:0 10px calc(16px + env(safe-area-inset-bottom,0px))}
-.credit{position:absolute;left:0;right:0;bottom:calc(3px + env(safe-area-inset-bottom,0px));font-size:.6rem;line-height:1.2;pointer-events:none}
-.pill{width:min(100%,520px);padding:8px 14px 8px 10px;gap:10px;align-items:center;border-radius:22px}
-.pill .av{width:28px;height:28px;font-size:14px}
-.tl{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px}
-#tAr{font-size:clamp(1.2rem,4.5vw,1.65rem);line-height:1.25;min-height:0}
-#tEn{font-size:.85rem;min-height:0}
-.pill .conf{margin-top:3px}
-.sent{width:min(100%,520px);min-height:38px}
-.gem{width:min(100%,520px);padding:10px 14px;border-radius:22px;gap:10px}
-.gem .av{width:28px;height:28px;font-size:14px}
-#gemRef{font-size:1rem}#gemRep{font-size:.88rem}
-.bar{width:auto;max-width:95vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-.bar::-webkit-scrollbar{display:none}
-.cb{flex:none;scroll-snap-align:center}
-body.cam-on .toast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px))}
-@media(max-width:520px){
- .bar{width:95vw;gap:2px;padding:5px;justify-content:flex-start}
- .cb{flex:1 1 0;min-width:52px;padding:7px 2px}
- .cb .lb{font-size:.62rem;line-height:1.15;text-align:center}
- .cb svg{width:20px;height:20px}
- .stat{font-size:.7rem;padding:3px 9px}
-}
-@media(max-height:620px){.pill .conf,.credit{display:none}.cb small{display:none}}
-
 /* ===== popups: always on the top layer ===== */
 .modal{z-index:9999;background:rgba(5,7,12,.62)}
 .sheet{color:var(--tx);max-height:88vh;max-height:88dvh}
-.x{width:42px;height:42px;cursor:pointer}
+.x{width:42px;height:42px;cursor:pointer;background:var(--card);color:var(--tx)}
+.sheet .tip p{color:var(--tx)}
 .sheet .ref{margin-bottom:16px}
-.sheet .r{background:#fff;border-color:var(--bd)}
+.sheet .r{background:var(--card);border-color:var(--bd)}
 .sheet .r small{color:var(--mut)}
-.sheet .r .how{margin-top:4px;color:#334155;font:400 .68rem 'Cairo',sans-serif}
+.sheet .r .how{margin-top:4px;color:var(--mut);font:400 .68rem 'Cairo',sans-serif}
 .sheet .r.act{background:var(--ac2);border-color:#9b72cb}
-#rIn{width:100%;min-height:110px;resize:vertical;border:1.5px solid var(--bd);border-radius:18px;background:#fff;color:var(--tx);font:inherit;font-size:1.15rem;padding:12px 16px;outline:0}
+#rIn{width:100%;min-height:110px;resize:vertical;border:1.5px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);font:inherit;font-size:1.15rem;padding:12px 16px;outline:0}
 #rIn:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
 .ract{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .ract button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font-weight:700;font-size:.95rem}
-#rMic{flex:1 1 150px;background:#fff;border:1.5px solid var(--bd)}
+#rMic{flex:1 1 150px;background:var(--card);border:1.5px solid var(--bd)}
 #rMic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #rMic.rec{background:#dc2626;border-color:#dc2626;color:#fff;animation:rp 1s ease-in-out infinite}
 @keyframes rp{50%{box-shadow:0 0 0 7px rgba(220,38,38,.22)}}
@@ -208,11 +214,81 @@ body.cam-on .toast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px))}
 .toast{z-index:10000;text-align:center}
 .tip h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .tip h3 span{margin:0}
-@media(max-width:520px){.dock{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}}
 @media(max-width:520px){.sheet{padding:18px 14px}.sheet .ref{grid-template-columns:repeat(2,1fr)}.sheet .r:last-child{grid-column:1/-1}}
+
+/* ===== ChatGPT look: neutral, no colour gradients ===== */
+:root{--bg:#f7f7f8;--ac:#0d0d0d;--ac2:#f0f0f0;--grad:#0d0d0d}
+#home{background:var(--bg)}
+.gt{background:none;-webkit-text-fill-color:currentColor;color:var(--tx)}
+.mark{box-shadow:0 4px 18px rgba(0,0,0,.06)}
+#glow,#frame{display:none!important}
+#live{--lbg:#212121;--gl:rgba(255,255,255,.07);--gb:rgba(255,255,255,.1);--gs:rgba(0,0,0,.3);background:var(--lbg)}
+body[data-theme=light] #live{--lbg:#f4f4f4;--gl:rgba(255,255,255,.85);--gb:rgba(0,0,0,.08);--gs:rgba(0,0,0,.08);background:var(--lbg)}
+body[data-theme=dark] .modal{--bg:#212121;--card:#2f2f2f;--bd:#3f3f3f;--tx:#ececec;--mut:#9b9b9b;--ac:#ececec;--ac2:#2f2f2f;--grad:#ececec}
+.orb{background:radial-gradient(circle at 35% 30%,#fff,#d6d6d6 58%,#9d9d9d);box-shadow:0 4px 22px rgba(255,255,255,.25)}
+body[data-theme=light] .orb{background:radial-gradient(circle at 35% 30%,#5a5a5a,#161616 70%);box-shadow:0 4px 18px rgba(0,0,0,.28)}
+.orb:after{border-color:var(--fg);opacity:0}
+.orb.hand{box-shadow:0 0 0 4px rgba(255,255,255,.18),0 4px 22px rgba(255,255,255,.3)}
+body[data-theme=light] .orb.hand{box-shadow:0 0 0 4px rgba(0,0,0,.12),0 4px 18px rgba(0,0,0,.3)}
+@keyframes think{from{transform:scale(.85);opacity:.65}to{transform:scale(1.1);opacity:1}}
+.spin{border-top-color:#fff}
+#live .primary{background:var(--fg);color:var(--lbg);box-shadow:none}
+.conf i{background:#fff}
+.av{background:#fff;color:#111}
+.gem{background:rgba(33,33,33,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.35);animation:none}
+.db.ai{background:var(--fg);color:var(--lbg);box-shadow:0 6px 20px var(--gs)}
+.r.act{border-color:#fff;background:rgba(255,255,255,.16);box-shadow:none}
+.sheet .r.act{background:var(--ac2);border-color:var(--tx)}
+.m.u{background:var(--ac2);border-color:var(--bd);color:var(--tx)}
+#cGo{background:var(--tx);color:var(--bg)}
+.sheet #rGo{color:var(--bg)}
+.big{background:#212121;border:1px solid rgba(255,255,255,.12);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+
+/* ===== Samsung One UI touches ===== */
+:root{--ac:#3e91ff;--ac2:rgba(62,145,255,.12);--grad:#3e91ff}
+body{font-family:'SamsungOne','Samsung Sans','Cairo','Inter',system-ui,sans-serif}
+.primary{background:#3e91ff;box-shadow:0 8px 22px rgba(62,145,255,.32)}
+#live{--lbg:#000;--gl:rgba(255,255,255,.1);--gb:rgba(255,255,255,.06);--gs:rgba(0,0,0,.5)}
+body[data-theme=light] #live{--lbg:#f4f4f4;--gl:#fff;--gb:rgba(0,0,0,.04);--gs:rgba(0,0,0,.08)}
+body[data-theme=dark] .modal{--bg:#1c1c1e;--card:#2a2a2c;--bd:#38383a;--tx:#f2f2f2;--mut:#9a9aa0;--ac:#3e91ff;--ac2:rgba(62,145,255,.18)}
+body:not([data-theme=dark]) .modal{--bg:#f6f6f6;--card:#fff;--bd:#e6e6e6}
+.vp{border-radius:34px}
+.subs{border-radius:26px}
+.sent{border-radius:24px}
+.ic{width:42px;height:42px}
+.ic.glass,.db.glass{box-shadow:none}
+/* bottom bar: one rounded container, circle buttons inside */
+.dock{width:fit-content;max-width:calc(100% - 24px);align-self:center;margin:8px 0 0;padding:12px 20px 8px;border-radius:36px;background:var(--gl);border:1px solid var(--gb);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.db.glass{background:rgba(127,127,127,.16);border:0;width:56px;height:56px}
+.db.ai{background:#3e91ff;color:#fff;box-shadow:0 8px 22px rgba(62,145,255,.45)}
+.db,.ic,.vb,.chips button{transition:transform .22s cubic-bezier(.2,.9,.3,1.3),filter .2s,background .2s}
+.db:active,.ic:active,.vb:active{transform:scale(.88)}
+.orb.hand{box-shadow:0 0 0 5px rgba(62,145,255,.3),0 4px 22px rgba(255,255,255,.3)}
+.conf i{background:#3e91ff}
+.av{background:#3e91ff;color:#fff}
+.r.act{border-color:#3e91ff;background:rgba(62,145,255,.22)}
+.sheet .r.act{border-color:#3e91ff;background:rgba(62,145,255,.12)}
+/* sheets */
+.sheet{border-radius:32px}
+.sheet.chat{border-radius:32px 32px 0 0}
+@media(min-width:820px){.sheet.chat{border-radius:32px}}
+.sheet.chat:before{content:"";display:block;flex:none;width:40px;height:5px;border-radius:5px;background:var(--bd);margin:-8px auto 14px}
+.x{border:0;background:var(--ac2);color:var(--tx)}
+.chips button{border:0;background:rgba(62,145,255,.14);color:#3e91ff;padding:8px 16px}
+.m{border:0;border-radius:22px}
+.m.u{background:#3e91ff;color:#fff}
+.msp{background:rgba(62,145,255,.14);color:#3e91ff}
+#cIn{border:0;background:var(--card);border-radius:26px}
+#cGo{background:#3e91ff;color:#fff}
+.sheet #rGo{color:#fff;background:#3e91ff}
+#rIn{border-radius:22px}
+#live .primary{background:#3e91ff;color:#fff}
+.toast{background:rgba(40,40,40,.94);color:#fff;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.mark{width:84px;height:84px;border:0;background:none;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px rgba(62,145,255,.35)}
+.mark svg{display:block;width:100%;height:100%}
 </style>
 </head>
-<body>
+<body data-theme="dark">
 <div id="glow" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -223,7 +299,7 @@ body.cam-on .toast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px))}
  </header>
  <main class="mid">
   <div>
-   <div class="mark">🤟</div>
+   <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="نُطق AI"> <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63b0ff"/><stop offset="1" stop-color="#2a6ff0"/></linearGradient></defs> <rect width="120" height="120" rx="32" fill="url(#lg)"/> <g fill="#fff"> <rect x="30" y="58" width="60" height="42" rx="21"/> <rect x="33" y="42" width="11" height="32" rx="5.5"/> <rect x="47" y="30" width="11" height="44" rx="5.5"/> <rect x="61" y="27" width="11" height="47" rx="5.5"/> <rect x="75" y="36" width="11" height="38" rx="5.5"/> <rect x="16" y="60" width="11" height="28" rx="5.5" transform="rotate(-32 21.5 74)"/> </g> <path d="M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z" fill="#2f7bf5"/> <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".75"> <path d="M95 42q6 9 0 18"/><path d="M103 35q11 16 0 32"/> </g> </svg></div>
    <h1><span class="gt">نُطق AI</span></h1>
    <p class="sub">مترجم لغة الإشارة الذكي: حرّك يدك أمام الكاميرا ليظهر معناها مكتوباً ومنطوقاً.
     <span class="en">Show a sign to your camera and hear it in words.</span></p>
@@ -237,43 +313,62 @@ body.cam-on .toast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px))}
 
 <!-- CAMERA SCREEN -->
 <div id="live" class="screen hidden">
- <div class="cam">
-  <video id="vid" playsinline muted></video>
-  <canvas id="cv"></canvas>
-  <div class="ov" id="ov"><div>
-   <div class="spin" id="spin"></div>
-   <h2 id="ovT">جارٍ التحميل…</h2><p class="en" id="ovE">Loading…</p>
-   <button class="primary hidden" id="retry">إعادة المحاولة / Retry</button>
-  </div></div>
- </div>
- <div id="frame" aria-hidden="true"></div>
- <div class="hud">
-  <div class="topbar glass">
-   <span class="stat" id="stat"><span class="sp" aria-hidden="true">✦</span><span id="netT">نُطق AI متصل</span></span>
-   <span class="dot" aria-hidden="true">•</span>
-   <span class="tick" id="tip"></span>
+ <header class="top">
+  <div class="g s"><button type="button" class="ic glass" id="back" aria-label="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button></div>
+  <div class="orbw"><div class="orb" id="orb" aria-hidden="true"></div><span class="orbl" id="orbL"></span></div>
+  <div class="g e">
+   <button type="button" class="ic glass" id="mute" aria-pressed="true" aria-label="الصوت التلقائي · Auto-voice"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
+   <button type="button" class="ic glass" id="theme" aria-label="المظهر · Theme"><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
   </div>
- </div>
+ </header>
 
- <div class="dock">
-  <div class="gem hidden" id="gem" aria-live="polite"><div class="av">✦</div><div class="msg"><small id="gemTag"></small><div id="gemRef"></div><div id="gemRep"></div></div></div>
-  <div class="pill glass" title="الترجمة · Translation">
-   <div class="av">✦</div>
-   <div class="msg">
-    <div class="tl"><span id="tAr">…</span><span id="tEn" class="en">Show a hand sign</span></div>
+ <main class="stage">
+  <div class="vp" id="vp">
+   <div class="cam">
+    <video id="vid" playsinline muted></video>
+    <canvas id="cv"></canvas>
+    <div class="ov" id="ov"><div>
+     <div class="spin" id="spin"></div>
+     <h2 id="ovT">جارٍ التحميل…</h2><p class="en" id="ovE">Loading…</p>
+     <button class="primary hidden" id="retry">إعادة المحاولة / Retry</button>
+    </div></div>
+   </div>
+   <div id="frame" aria-hidden="true"></div>
+   <div class="gem hidden" id="gem" aria-live="polite"><div class="av">✦</div><div class="msg"><small id="gemTag"></small><div id="gemRef"></div><div id="gemRep"></div></div></div>
+   <button type="button" class="vb dk" id="flash" aria-label="الفلاش · Flash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></button>
+   <button type="button" class="vb dk" id="flip" aria-label="قلب الكاميرا · Switch camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/></svg></button>
+   <div class="subs dk" aria-live="polite">
+    <div id="tAr">…</div><div id="tEn" class="en">Show a hand sign</div>
     <div class="conf"><span>Confidence</span><div><i id="cBar"></i></div><b id="cNum">0%</b></div>
    </div>
   </div>
-  <div class="sent glass"><div id="sentW"></div><button class="sx" id="sentX" aria-label="مسح الجملة · Clear">✕</button></div>
-  <div class="bar glass" role="toolbar" aria-label="أدوات التحكم · Controls">
-   <button type="button" class="cb ai" id="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="lb">ذكاء Gemini<small>Ask Gemini</small></span></button>
-   <button type="button" class="cb main" id="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span class="lb">نُطق<small>Speak</small></span></button>
-   <button type="button" class="cb" id="mute" aria-pressed="true"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg><span class="lb"><span id="muteT">الصوت التلقائي</span><small id="muteE">Auto-Voice · On</small></span></button>
-   <button type="button" class="cb" id="guide" aria-haspopup="dialog" aria-controls="modal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span class="lb">الإشارات<small>Guide</small></span></button>
-   <button type="button" class="cb" id="reply" aria-haspopup="dialog" aria-controls="rModal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span class="lb">رد<small>Reply</small></span></button>
-   <button type="button" class="cb" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg><span class="lb">خروج<small>Exit</small></span></button>
+ </main>
+
+ <div class="sent glass"><div id="sentW"></div></div>
+
+ <nav class="dock" aria-label="أدوات التحكم · Controls">
+  <div class="di"><button type="button" class="db glass" id="camBtn" aria-label="تشغيل/إيقاف الكاميرا · Camera"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><path d="M3 3l18 18"/></svg></button><span>الكاميرا</span></div>
+  <div class="di"><button type="button" class="db glass auto" id="speak" aria-label="نطق الجملة · Speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button><span>نُطق</span></div>
+  <div class="di"><button type="button" class="db ai" id="ask" aria-haspopup="dialog" aria-label="ذكاء Gemini · Gemini AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></button><span>Gemini</span></div>
+  <div class="di"><button type="button" class="db glass" id="sentX" aria-label="مسح النص · Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>مسح</span></div>
+ </nav>
+ <div class="sig">تطوير وبرمجة: إسماعيل محمد | الصف الأول الثانوي</div>
+</div>
+
+<!-- GEMINI CHAT SHEET -->
+<div class="modal bs hidden" id="chat" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+ <div class="sheet chat">
+  <div class="sh">
+   <div><h2 id="cTitle">✦ مساعد Gemini</h2><div class="en">Chat &amp; refine your signs</div></div>
+   <button type="button" class="x" id="cClose" aria-label="إغلاق · Close">✕</button>
   </div>
-  <div class="credit"><b>تطوير وبرمجة: إسماعيل محمد | Developed by Ismail Mohamed</b> (Grade 10 / الصف الأول الثانوي)</div>
+  <div class="chips">
+   <button type="button" id="cRef">✦ حسّن جملتي</button>
+   <button type="button" id="reply" aria-haspopup="dialog">💬 رد سريع</button>
+   <button type="button" id="guide" aria-haspopup="dialog">🤟 الإشارات</button>
+  </div>
+  <div class="log" id="chatLog" aria-live="polite"></div>
+  <div class="crow"><textarea id="cIn" rows="1" maxlength="300" dir="auto" placeholder="اكتب جملة لتحسينها أو اسألني… · Ask or refine a sentence" aria-label="رسالة · Message"></textarea><button type="button" id="cGo" aria-label="إرسال · Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div>
  </div>
 </div>
 
@@ -296,7 +391,7 @@ body.cam-on .toast{bottom:auto;top:calc(84px + env(safe-area-inset-top,0px))}
    <div><h2 id="rTitle">رد سريع</h2><div class="en">Quick reply</div></div>
    <button type="button" class="x" id="rX" aria-label="إغلاق · Close">✕</button>
   </div>
-  <textarea id="rIn" dir="auto" placeholder="اكتب رداً أو تحدّث · Type or speak a reply" aria-label="نص الرد · Reply text"></textarea>
+  <textarea id="rIn" maxlength="500" dir="auto" placeholder="اكتب رداً أو تحدّث · Type or speak a reply" aria-label="نص الرد · Reply text"></textarea>
   <div class="ract">
    <button type="button" id="rMic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span id="rMicT">تحدّث / Speak</span></button>
    <button type="button" id="rGo">عرض الرد / Show Reply</button>
@@ -362,7 +457,8 @@ let muted=false,voices=[],lastSpeak=0,lastSpoken=null,holdU=null,holdT,recOn=fal
 const loadV=()=>voices=speechSynthesis.getVoices();
 if(canTalk){loadV();speechSynthesis.onvoiceschanged=loadV;}
 function release(){holdU=null;clearTimeout(holdT)}
-function hush(){release();if(canTalk)speechSynthesis.cancel()}
+let talkId=0;
+function hush(){release();talkId++;$('orb').classList.remove('talk');if(canTalk)speechSynthesis.cancel()}
 /* ar = Arabic text, en = fallback when no Arabic voice, force = ignore mute, hold = don't let auto signs cut it off */
 function utter(ar,en,force,hold){
  if(muted&&!force)return false;
@@ -375,6 +471,8 @@ function utter(ar,en,force,hold){
  if(!v&&!en&&voices.length&&force)toast('⚠️ لا يوجد صوت عربي على هذا الجهاز · No Arabic voice installed');
  hush();
  if(hold){holdU=u;u.onend=u.onerror=()=>{if(holdU===u)release()};holdT=setTimeout(release,Math.min(20000,2000+ar.length*120))}
+ const tk=++talkId,done=()=>{if(tk===talkId)$('orb').classList.remove('talk')};
+ $('orb').classList.add('talk');u.addEventListener('end',done);u.addEventListener('error',done);
  speechSynthesis.speak(u);lastSpeak=Date.now();
  return true;
 }
@@ -383,13 +481,13 @@ let tt;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
 function setMute(m){
  muted=m;if(m)hush();
- $('mute').classList.toggle('off',m);$('muteE').textContent=m?'Auto-Voice · Off':'Auto-Voice · On';$('mute').setAttribute('aria-pressed',!m);
+ $('mute').classList.toggle('off',m);$('speak').classList.toggle('auto',!m);$('mute').setAttribute('aria-pressed',!m);
  toast(m?'🔇 الصوت التلقائي متوقف · Auto-Voice off':'🔊 الصوت التلقائي يعمل · Auto-Voice on');
 }
 $('mute').onclick=()=>setMute(!muted);
 
 /* ---------- Popups (guide, reply, big reply): one open at a time ---------- */
-const POPS=['modal','rModal','big'];
+const POPS=['modal','rModal','big','chat'];
 let lastFocus=null;
 const openId=()=>POPS.find(id=>!$(id).classList.contains('hidden'));
 function openPop(id,focusId){
@@ -405,7 +503,7 @@ function closePop(){
  scheduleAsk();
 }
 POPS.forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))closePop()}));
-$('mClose').onclick=$('rX').onclick=$('bigX').onclick=closePop;
+$('mClose').onclick=$('rX').onclick=$('bigX').onclick=$('cClose').onclick=closePop;
 $('guide').onclick=()=>openPop('modal','mClose');
 $('speak').onclick=()=>{
  let ar,en;
@@ -419,7 +517,7 @@ $('speak').onclick=()=>{
 /* ---------- Keyboard: glow on any key, Space = mute ---------- */
 let gTimer;
 let fT;
-function pulseFrame(ms=1100){const f=$('frame');f.classList.add('on');clearTimeout(fT);fT=setTimeout(()=>f.classList.remove('on'),ms)}
+function pulseFrame(ms=1100){const f=$('frame'),o=$('orb');f.classList.add('on');o.classList.add('pulse');clearTimeout(fT);fT=setTimeout(()=>{f.classList.remove('on');o.classList.remove('pulse')},ms)}
 function glow(){if(!$('live').classList.contains('hidden')){pulseFrame();return}const g=$('glow');g.classList.add('on');clearTimeout(gTimer);gTimer=setTimeout(()=>g.classList.remove('on'),1100)}
 const isSpace=e=>e.code==='Space'||e.key===' ';
 addEventListener('keydown',e=>{
@@ -432,7 +530,7 @@ addEventListener('keydown',e=>{
    e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();return;
   }
  }
- if(e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendReply()}return}
+ if(e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.id==='cIn'?sendChat():sendReply()}return}
  if(!id&&isSpace(e)){e.preventDefault();if(!e.repeat)setMute(!muted)}
 });
 addEventListener('keyup',e=>{if(!openId()&&isSpace(e))e.preventDefault()});
@@ -443,7 +541,7 @@ function renderSent(){$('sentW').innerHTML=words.length?words.slice(-6).map(k=>`
 function showGem(ref,rep,tag){$('gem').classList.remove('hidden');$('gemRef').textContent=ref;$('gemRep').textContent=rep||'';$('gemTag').textContent=tag;gemAt=Date.now()}
 function scheduleAsk(){clearTimeout(autoT);if(words.length>=2&&!openId())autoT=setTimeout(()=>askGemini(false),3000)}
 function resetSentence(){
- clearTimeout(autoT);askId++;if(askCtl)askCtl.abort();askBusy=false;
+ clearTimeout(autoT);askId++;if(askCtl)askCtl.abort();askBusy=false;$('orb').classList.remove('think');
  words=[];lastResult='';renderSent();$('gem').classList.add('hidden');hush();
 }
 function addWord(k){
@@ -466,7 +564,7 @@ async function askGemini(manual){
  if(askBusy){if(manual)toast('⏳ جارٍ التفكير… · Still thinking…');return}
  const used=words.length?words.slice():cur?[cur]:[];
  if(!used.length){toast('✋ ابنِ جملة أولاً · Sign a sentence first');return}
- askBusy=true;
+ askBusy=true;$('orb').classList.add('think');
  const id=++askId,taken=words.length,raw=used.map(k=>G[k].ar).join(' ');
  showGem('…','','جارٍ التفكير… · Thinking…');
  let out,tag='ذكاء Gemini · Gemini AI',timer;
@@ -479,25 +577,64 @@ async function askGemini(manual){
  }catch(e){out=localAI(used);tag='الوضع المحلي · Offline mode'}
  clearTimeout(timer);
  if(id!==askId)return; /* cleared or exited while waiting */
- askBusy=false;askCtl=null;
+ askBusy=false;askCtl=null;$('orb').classList.remove('think');
  words=words.slice(taken);renderSent();
  lastResult=out.refined+' '+out.reply;
  showGem(out.refined,out.reply,tag);pulseFrame(1500);
  if(!recOn)utter(lastResult,'',manual,true);
  scheduleAsk();
 }
-$('ask').onclick=()=>askGemini(true);
-$('sentX').onclick=resetSentence;
+$('ask').onclick=()=>openPop('chat','cIn');
+$('sentX').onclick=()=>{resetSentence();cur=cand=null;cnt=0;lastSpoken=null;setUI(null);toast('🧹 تم المسح · Cleared')};
 renderSent();
 
-/* ---------- Top smart bar: tips + status ---------- */
-const TIPS2=[['ارفع يدك بوضوح أمام الكاميرا','Raise your hand clearly in front of the camera'],['اضغط Space لكتم الصوت','Press Space to mute'],['اجمع عدة إشارات لتكوين جملة','Chain several signs to build a sentence'],['اضغط «ذكاء Gemini» لتحسين الجملة','Tap Ask Gemini to polish your sentence'],['استخدم «رد» ليكتب الطرف الآخر أو يتحدث','Use Reply so the other person can type or speak'],['الإضاءة الجيدة ترفع دقة التتبع','Good lighting improves tracking']];
-let tipI=0;
-const showTip=()=>{$('tip').innerHTML=`${TIPS2[tipI][0]}<span class="en"> · ${TIPS2[tipI][1]}</span>`};
-showTip();
-setInterval(()=>{if($('live').classList.contains('hidden'))return;const el=$('tip');el.style.opacity=0;setTimeout(()=>{tipI=(tipI+1)%TIPS2.length;showTip();el.style.opacity=1},260)},4500);
-function net(){$('netT').textContent=navigator.onLine?'نُطق AI متصل':'نُطق AI · وضع محلي'}
+/* ---------- Header status, theme ---------- */
+function net(){const on=navigator.onLine;$('orbL').textContent=on?'متصل · Online':'محلي · Offline';$('orbL').classList.toggle('off',!on)}
 addEventListener('online',net);addEventListener('offline',net);net();
+function setTheme(t){document.body.dataset.theme=t;try{localStorage.setItem('nutq-theme',t)}catch(e){}}
+try{const t=localStorage.getItem('nutq-theme');if(t==='light'||t==='dark')setTheme(t)}catch(e){}
+$('theme').onclick=()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark');
+
+/* ---------- Gemini chat sheet (online + offline fallback) ---------- */
+function addMsg(cls,text,refined,note){
+ const m=document.createElement('div');m.className='m '+cls;m.dir='auto';
+ if(refined){const r=document.createElement('div');r.className='mr';r.textContent='✦ '+refined;m.appendChild(r)}
+ const t=document.createElement('div');t.textContent=text;m.appendChild(t);
+ if(note){const n=document.createElement('div');n.className='mn';n.textContent=note;m.appendChild(n)}
+ if(refined){const b=document.createElement('button');b.type='button';b.className='msp';b.textContent='🔊 نطق · Speak';b.onclick=()=>utter(refined+' '+text,'',true,true);m.appendChild(b)}
+ $('chatLog').appendChild(m);$('chatLog').scrollTop=1e9;return m;
+}
+function localChat(t){
+ const c=t.replace(/[.!؟?\s]+$/,'');
+ const k=[[/مساعد|ساعد|help/i,'help'],[/شكر|thank/i,'thanks'],[/مرحب|سلام|أهلا|اهلا|hello/i,'hello'],[/انتظر|لحظ|wait/i,'wait'],[/نعم|موافق|yes/i,'yes']].find(x=>x[0].test(t));
+ return {refined:c+'.',reply:k?LOCAL_REPLY[k[1]]:'فهمتك، أنا هنا لأساعدك في صياغة ما تريد قوله بوضوح.'};
+}
+let chatBusy=false;
+async function sendChat(txt){
+ const t=(typeof txt==='string'?txt:$('cIn').value).trim();
+ if(!t||chatBusy)return;
+ $('cIn').value='';addMsg('u',t);chatBusy=true;$('orb').classList.add('think');
+ const th=addMsg('a','…');th.classList.add('dim');
+ let out,note='',tm;
+ try{
+  if(!navigator.onLine)throw 0;
+  const c=new AbortController();tm=setTimeout(()=>c.abort(),9000);
+  const r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t}),signal:c.signal});
+  if(!r.ok)throw 0;const j=await r.json();if(!j.refined||!j.reply)throw 0;out=j;
+ }catch(e){out=localChat(t);note='الوضع المحلي · Offline mode'}
+ clearTimeout(tm);th.remove();
+ addMsg('a',out.reply,out.refined,note);
+ lastResult=out.refined+' '+out.reply;
+ $('orb').classList.remove('think');chatBusy=false;
+ utter(lastResult,'',false,true);
+}
+$('cGo').onclick=()=>sendChat();
+$('cRef').onclick=()=>{
+ const l=words.length?words:cur?[cur]:[];
+ if(!l.length){toast('✋ ابنِ جملة أولاً · Sign a sentence first');return}
+ sendChat(l.map(k=>G[k].ar).join(' '));
+};
+addMsg('a','أنا مساعد نُطق الذكي. اكتب جملة لأحسّن صياغتها، أو اضغط «حسّن جملتي» لجملة الإشارات الحالية.');
 
 /* ---------- Two-way quick reply ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -551,7 +688,7 @@ function onResults(res){
  const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
  if(!$('ov').classList.contains('hidden'))$('ov').classList.add('hidden');
  const L=res.multiHandLandmarks&&res.multiHandLandmarks[0];
- $('stat').classList.toggle('hand',!!L);
+ $('orb').classList.toggle('hand',!!L);
  if(!L){if(++miss>12&&cur){cur=null;cand=null;cnt=0;setUI(null)}return}
  miss=0;
  const W=cv.width,H=cv.height;
@@ -569,11 +706,11 @@ function onResults(res){
 }
 
 /* ---------- Camera + MediaPipe (unchanged logic) ---------- */
-let hands=null,stream=null,running=false,busy=false,run=0;
+let hands=null,stream=null,running=false,busy=false,run=0,facing='user',torch=false,camOn=true;
 function showErr(ar,en,retry=true){
  $('ov').classList.remove('hidden');$('ovT').textContent=ar;$('ovE').textContent=en;
  $('retry').classList.toggle('hidden',!retry);$('spin').classList.toggle('hidden',retry);
- $('stat').classList.remove('hand');
+ $('orb').classList.remove('hand');
 }
 function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function start(){
@@ -587,7 +724,7 @@ async function start(){
  if(me!==run)return;
  let media;
  try{
-  media=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:960},height:{ideal:720},facingMode:'user'},audio:false});
+  media=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:960},height:{ideal:720},facingMode:{ideal:facing}},audio:false});
  }catch(e){
   if(me!==run)return;
   const n=e.name;
@@ -597,6 +734,8 @@ async function start(){
  }
  if(me!==run){media.getTracks().forEach(t=>t.stop());return}
  stream=media;
+ const vt=media.getVideoTracks()[0],fm=(vt.getSettings&&vt.getSettings().facingMode)||'user';
+ facing=fm==='environment'?'environment':'user';$('vp').classList.toggle('rear',facing==='environment');torch=false;$('flash').classList.remove('on');
  const v=$('vid');v.srcObject=stream;
  try{await v.play()}catch(e){if(me!==run)return;return showErr('تعذّر تشغيل الفيديو.','Could not start the video.')}
  if(me!==run)return;
@@ -616,14 +755,29 @@ async function loop(me){
 }
 function stop(){run++;running=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;
  const cv=$('cv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
- hush();cur=cand=null;cnt=0;miss=0;lastSpoken=null;setUI(null);$('stat').classList.remove('hand')}
+ hush();cur=cand=null;cnt=0;miss=0;lastSpoken=null;setUI(null);$('orb').classList.remove('hand')}
 
 $('launch').onclick=()=>{
  if(canTalk)speechSynthesis.speak(new SpeechSynthesisUtterance('')); /* unlocks speech on iOS */
- $('home').classList.add('hidden');$('live').classList.remove('hidden');document.body.classList.add('cam-on');scrollTo(0,0);start();
+ camOn=true;$('camBtn').classList.remove('off');$('home').classList.add('hidden');$('live').classList.remove('hidden');document.body.classList.add('cam-on');scrollTo(0,0);start();
 };
 $('back').onclick=()=>{closePop();resetSentence();stop();$('rIn').value='';$('toast').classList.remove('on');$('live').classList.add('hidden');document.body.classList.remove('cam-on');$('home').classList.remove('hidden');scrollTo(0,0)};
 $('retry').onclick=()=>{stop();start()};
+$('camBtn').onclick=()=>{
+ camOn=!camOn;$('camBtn').classList.toggle('off',!camOn);
+ if(camOn)start();
+ else{stop();showErr('الكاميرا متوقفة','Camera is off. Tap the camera button to resume.',false);$('spin').classList.add('hidden')}
+};
+$('flip').onclick=()=>{
+ if(!camOn){toast('📷 شغّل الكاميرا أولاً · Turn the camera on first');return}
+ facing=facing==='user'?'environment':'user';stop();start();
+};
+$('flash').onclick=async()=>{
+ const vt=stream&&stream.getVideoTracks()[0],caps=vt&&vt.getCapabilities?vt.getCapabilities():{};
+ if(!vt||!caps.torch){toast('🔦 الفلاش يعمل مع الكاميرا الخلفية فقط · Flash needs the rear camera');return}
+ try{await vt.applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$('flash').classList.toggle('on',torch)}
+ catch(e){toast('🔦 تعذّر تشغيل الفلاش · Could not toggle flash')}
+};
 </script>
 </body>
 </html>
