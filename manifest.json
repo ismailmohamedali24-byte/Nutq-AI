@@ -1,27 +1,22 @@
-{
-  "background_color": "#090d16",
-  "dir": "ltr",
-  "display": "standalone",
-  "name": "Nutq-Ai",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "Nutq-Ai",
+ {
+  "name": "نُطق AI - Nutq AI",
+  "short_name": "Nutq AI",
   "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
   "theme_color": "#2563eb",
+  "description": "مترجم لغة الإشارة الذكي ثنائي الاتجاه لذوي الهمم - تطوير إسماعيل محمد",
   "icons": [
     {
-      "src": "data:image/svg+xml,&lt;svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"نُطق AI\"&gt; &lt;defs&gt;&lt;linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"&gt;&lt;stop offset=\"0\" stop-color=\"%2363b0ff\"/&gt;&lt;stop offset=\"1\" stop-color=\"%232a6ff0\"/&gt;&lt;/linearGradient&gt;&lt;/defs&gt; &lt;rect width=\"120\" height=\"120\" rx=\"32\" fill=\"url%28%23g%29\"/&gt; &lt;g fill=\"%23fff\"&gt; &lt;rect x=\"30\" y=\"58\" width=\"60\" height=\"42\" rx=\"21\"/&gt; &lt;rect x=\"33\" y=\"42\" width=\"11\" height=\"32\" rx=\"5.5\"/&gt; &lt;rect x=\"47\" y=\"30\" width=\"11\" height=\"44\" rx=\"5.5\"/&gt; &lt;rect x=\"61\" y=\"27\" width=\"11\" height=\"47\" rx=\"5.5\"/&gt; &lt;rect x=\"75\" y=\"36\" width=\"11\" height=\"38\" rx=\"5.5\"/&gt; &lt;rect x=\"16\" y=\"60\" width=\"11\" height=\"28\" rx=\"5.5\" transform=\"rotate%28-32 21.5 74%29\"/&gt; &lt;/g&gt; &lt;path d=\"M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z\" fill=\"%232f7bf5\"/&gt; &lt;g fill=\"none\" stroke=\"%23fff\" stroke-linecap=\"round\" stroke-width=\"4\" opacity=\".75\"&gt; &lt;path d=\"M95 42q6 9 0 18\"/&gt;&lt;path d=\"M103 35q11 16 0 32\"/&gt; &lt;/g&gt; &lt;/svg&gt;",
-      "type": "image/svg+xml",
-      "isSquare": false,
-      "isPng": false,
-      "isWebp": false,
-      "isJpg": false,
-      "width": 0,
-      "is512x512": false,
-      "is256x256": false,
-      "is192x192": false
+      "src": "/launchericon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/launchericon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
-  ],
-  "id": "nutq-ai",
-  "description": "مترجم لغة الإشارة الذكي ثنائي الاتجاه لذوي الهمم - تطوير إسماعيل محمد"
+  ]
 }
