@@ -1,22 +1,22 @@
  {
-  "name": "نُطق AI - Nutq AI",
-  "short_name": "Nutq AI",
+  "id": "/",
+  "name": "نُطق AI | Nutq AI",
+  "short_name": "نُطق AI",
+  "description": "مترجم لغة الإشارة الذكي · Smart hand-sign translator",
+  "lang": "ar",
+  "dir": "rtl",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#2563eb",
-  "description": "مترجم لغة الإشارة الذكي ثنائي الاتجاه لذوي الهمم - تطوير إسماعيل محمد",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["education", "utilities"],
   "icons": [
-    {
-      "src": "/launchericon-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/launchericon-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
