@@ -1,15 +1,18 @@
  <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
- <link rel="manifest" href="/manifest.json">
 <meta charset="utf-8">
 <meta name="theme-color" content="#000000">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>نُطق AI | Nutq AI</title>
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,interactive-widget=resizes-content">
+<title>نُطق AI</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22 role=%22img%22 aria-label=%22%D9%86%D9%8F%D8%B7%D9%82 AI%22%3E %3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%2363b0ff%22/%3E%3Cstop offset=%221%22 stop-color=%22%232a6ff0%22/%3E%3C/linearGradient%3E%3C/defs%3E %3Crect width=%22120%22 height=%22120%22 rx=%2232%22 fill=%22url%28%23g%29%22/%3E %3Cg fill=%22%23fff%22%3E %3Crect x=%2230%22 y=%2258%22 width=%2260%22 height=%2242%22 rx=%2221%22/%3E %3Crect x=%2233%22 y=%2242%22 width=%2211%22 height=%2232%22 rx=%225.5%22/%3E %3Crect x=%2247%22 y=%2230%22 width=%2211%22 height=%2244%22 rx=%225.5%22/%3E %3Crect x=%2261%22 y=%2227%22 width=%2211%22 height=%2247%22 rx=%225.5%22/%3E %3Crect x=%2275%22 y=%2236%22 width=%2211%22 height=%2238%22 rx=%225.5%22/%3E %3Crect x=%2216%22 y=%2260%22 width=%2211%22 height=%2228%22 rx=%225.5%22 transform=%22rotate%28-32 21.5 74%29%22/%3E %3C/g%3E %3Cpath d=%22M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z%22 fill=%22%232f7bf5%22/%3E %3Cg fill=%22none%22 stroke=%22%23fff%22 stroke-linecap=%22round%22 stroke-width=%224%22 opacity=%22.75%22%3E %3Cpath d=%22M95 42q6 9 0 18%22/%3E%3Cpath d=%22M103 35q11 16 0 32%22/%3E %3C/g%3E %3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 /* ===== themes: Midnight OLED (default) + Soft Titanium ===== */
 :root,body[data-theme=dark]{--bg:#000;--tx:#f5f5f7;--mut:#98989f;--card:rgba(255,255,255,.08);--solid:#16161a;--bd:rgba(255,255,255,.12);--hi:rgba(255,255,255,.14);--sh:rgba(0,0,0,.55);--ac:#0a84ff;--ac2:rgba(10,132,255,.18);--vio:#bf8cff;--aura:.28}
@@ -23,42 +26,23 @@ button{font:inherit;cursor:pointer;color:inherit;-webkit-tap-highlight-color:tra
 button:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .screen{min-height:100vh;display:flex;flex-direction:column;align-items:center}
 svg.i,.ic svg,.vb svg,.db svg,#rMic svg,#cGo svg{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.glass,.badge,.tip,.ft{background:var(--card);border:1px solid var(--bd);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 1px 0 var(--hi),0 10px 34px var(--sh)}
+.glass,.tip{background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi),0 10px 34px var(--sh)}
 #home,#live{background:radial-gradient(60% 34% at 12% 0,rgba(10,132,255,var(--aura)),transparent 70%),radial-gradient(55% 32% at 92% 8%,rgba(191,90,242,var(--aura)),transparent 70%),radial-gradient(70% 36% at 50% 104%,rgba(100,210,255,var(--aura)),transparent 70%),var(--bg)}
 
 /* keyboard glow */
 #glow{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:0;transition:opacity .7s}
 #glow.on{opacity:1;transition:opacity .15s}
-#glow:before,#frame:after,#frame i:before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--siri);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spinA 4s linear infinite}
+#glow:before,#frame:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--siri);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:spinA 4s linear infinite}
 #glow:before{padding:4px}
 @keyframes spinA{to{--a:360deg}}
 
-/* ===== start screen (bento) ===== */
-.hd{width:100%;max-width:920px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.badge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px 5px 6px;font-size:.78rem;color:var(--mut)}
-.badge i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--siri);color:#fff;font-style:normal;display:grid;place-items:center;font-size:12px}
-.badge b{color:var(--tx)}
-.mid{flex:1;width:100%;max-width:920px;display:grid;place-items:center;padding:20px 16px;text-align:center}
-.mark{width:92px;height:92px;margin:0 auto 16px;border-radius:28px;overflow:hidden;box-shadow:0 0 44px rgba(94,92,230,.55)}
-.mark svg{display:block;width:100%;height:100%}
-h1{font-size:clamp(2.7rem,8vw,4rem);font-weight:800;line-height:1.2}
-.gt{background:linear-gradient(100deg,#0a84ff,#5e5ce6 45%,#bf5af2 70%,#32ade6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);margin:10px auto 24px;max-width:470px;font-size:1.05rem}
-.sub .en{display:block;font-size:.92rem}
-.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:linear-gradient(100deg,#0a84ff,#5e5ce6 60%,#bf5af2);color:#fff;font-weight:700;font-size:1.04rem;padding:15px 28px;box-shadow:0 10px 34px rgba(94,92,230,.45);transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:linear-gradient(100deg,#0a84ff,#5e5ce6 60%,#bf5af2);color:#fff;font-weight:700;font-size:1.04rem;padding:14px 28px;box-shadow:0 8px 26px rgba(94,92,230,.45);transition:transform .2s}
 .primary:active{transform:scale(.95)}
-.note{color:var(--mut);font-size:.8rem;margin:16px auto 0;max-width:520px}
-.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;text-align:start}
-.mid .tips{margin-top:28px}
-.tip{border-radius:24px;padding:16px}
-.tips .tip:last-child{grid-column:1/-1}
-.tip i{width:38px;height:38px;border-radius:13px;background:var(--ac2);display:grid;place-items:center;font-style:normal;font-size:18px;margin-bottom:10px}
-.tip h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:.98rem;line-height:1.35}
-.tip h3 span{font:500 .72rem 'Inter',sans-serif;color:var(--mut)}
-.tip p{font-size:.86rem;margin-top:4px}
-.tip .en{font-size:.75rem;color:var(--mut);line-height:1.5}
-.ft{width:calc(100% - 32px);max-width:888px;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));border-radius:22px;text-align:center;color:var(--mut);font-size:.78rem;padding:14px}
-.ft b{color:var(--tx);font-weight:600}.ft small{display:block}
+.gt{background:linear-gradient(100deg,#0a84ff,#5e5ce6 45%,#bf5af2 70%,#32ade6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tip{border-radius:22px;padding:14px;text-align:start}
+.tip i{width:36px;height:36px;border-radius:12px;background:var(--ac2);display:grid;place-items:center;font-style:normal;font-size:17px;margin-bottom:8px}
+.tip h3{font-size:.95rem;line-height:1.35}.tip p{font-size:.84rem;margin-top:3px}
+.tips{display:grid;gap:10px}
 
 /* ===== live screen ===== */
 #live{position:fixed;inset:0;z-index:10;align-items:stretch;height:100vh;height:100dvh;min-height:0;overflow:hidden}
@@ -69,17 +53,11 @@ h1{font-size:clamp(2.7rem,8vw,4rem);font-weight:800;line-height:1.2}
 .ic:active,.db:active,.vb:active{transform:scale(.88)}
 .ic .i-off,.ic.off .i-on{display:none}.ic.off .i-off{display:block}.ic.off{opacity:.6}
 .t-sun{display:none}body[data-theme=light] .t-sun{display:block}body[data-theme=light] .t-moon{display:none}
-.board{flex:1;min-height:0;width:100%;max-width:640px;align-self:center;display:grid;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:10px;padding:8px 10px 0}
+.board{flex:1;min-height:0;width:100%;max-width:640px;align-self:center;display:grid;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:10px;padding:8px 10px 4px}
 .stage{min-height:0}
 
-/* demo mode + quick phrases */
-.demo{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;transition:transform .2s}
-.demo:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--siri)}
-.demo:active{transform:scale(.93)}
-.demo.on{background:linear-gradient(135deg,#0a84ff,#5e5ce6 55%,#bf5af2);color:#fff;border-color:transparent}
-.demo.on:before{background:#fff;animation:blink 1s infinite}
-.vp.demoing .ov{display:none}
-.vp:not(.demoing):has(#ov:not(.hidden)) :is(.subs,.vb){visibility:hidden}
+/* quick phrases */
+.vp:has(#ov:not(.hidden)) :is(.subs,.vb){visibility:hidden}
 .quick{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 .quick p{grid-column:1/-1;font-size:.7rem;color:var(--mut);text-align:center}
 .quick button{min-height:40px;border-radius:16px;padding:6px 8px;font-size:.78rem;font-weight:700;line-height:1.45;background:var(--card);border:1px solid var(--bd);box-shadow:inset 0 1px 0 var(--hi);transition:transform .2s,background .2s}
@@ -93,12 +71,9 @@ h1{font-size:clamp(2.7rem,8vw,4rem);font-weight:800;line-height:1.2}
 .vp.rear video,.vp.rear canvas{transform:none}
 #frame{position:absolute;inset:0;z-index:20;border-radius:16px;pointer-events:none;opacity:.7;transition:opacity .45s}
 #frame:after{padding:2px;transition:padding .3s}
-#frame i{position:absolute;inset:0;border-radius:inherit;overflow:hidden;filter:blur(9px);opacity:.75}
-#frame i:before{padding:8px;transition:padding .3s}
+#frame i{position:absolute;inset:0;border-radius:inherit}
 .vp.hot #frame,#frame.on{opacity:1}
 .vp.hot #frame:after,#frame.on:after{padding:3px}
-.vp.hot #frame i,#frame.on i{opacity:1}
-.vp.hot #frame i:before,#frame.on i:before{padding:13px}
 .ov{position:absolute;inset:0;z-index:10;display:grid;place-items:center;text-align:center;padding:48px 20px 20px;background:rgba(4,5,10,.9);overflow:auto}
 .ov h2{font-size:1.02rem}.ov p{color:rgba(255,255,255,.7);max-width:380px;margin:4px auto 12px;font-size:.84rem}
 .spin{width:26px;height:26px;border:2.5px solid rgba(255,255,255,.18);border-top-color:#64d2ff;border-radius:50%;margin:0 auto 12px;animation:sp .8s linear infinite}
@@ -112,7 +87,7 @@ h1{font-size:clamp(2.7rem,8vw,4rem);font-weight:800;line-height:1.2}
 #cNum{flex:none;min-width:46px;text-align:center;direction:ltr;font:700 .72rem 'Inter',sans-serif;border-radius:999px;padding:1px 7px;background:rgba(255,255,255,.14)}
 .vp.hot .island{padding-inline-start:18px}
 
-.dk{background:rgba(12,13,20,.5);border:1px solid rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6)}
+.dk{background:rgba(12,13,20,.5);border:1px solid rgba(255,255,255,.18);color:#fff;}
 .vb{position:absolute;bottom:12px;z-index:30;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;transition:transform .2s}
 .vb svg{width:20px;height:20px}#flash{left:12px}#flip{right:12px}
 .vb.on{background:#ffd60a;color:#111;border-color:#ffd60a}
@@ -162,30 +137,22 @@ button.bub{font:inherit;color:#fff}
 .av{flex:none;width:26px;height:26px;border-radius:50%;background:var(--siri);color:#fff;display:grid;place-items:center;font-size:13px}
 .msg{flex:1;min-width:0}.msg small{color:var(--mut);font-size:.7rem}#gemRef{font-weight:700}#gemRep{font-size:.84rem;color:var(--mut)}
 
-/* ===== floating dock ===== */
-.dock{align-self:center;display:flex;gap:clamp(6px,3vw,20px);max-width:calc(100% - 20px);margin:10px 0 6px;padding:6px 14px 4px;border-radius:999px}
-.di{display:flex;flex-direction:column;align-items:center;font-size:.6rem;font-weight:600;color:var(--mut);line-height:1.5}
-.db{--g:10,132,255;position:relative;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--tx);transition:transform .2s cubic-bezier(.2,.9,.3,1.4),background .3s,box-shadow .3s}
-.db svg{width:22px;height:22px}
-.db.act{background:rgba(var(--g),.2);box-shadow:inset 0 0 14px rgba(var(--g),.75),inset 0 0 0 1px rgba(var(--g),.65),0 0 14px rgba(var(--g),.35)}
-.db.act:before{content:"";position:absolute;top:3px;width:14px;height:2px;border-radius:2px;background:rgb(var(--g));box-shadow:0 0 8px 2px rgb(var(--g))}
-#listen{--g:175,82,255}#speak{--g:50,200,230}#ask{--g:125,122,255}
-.db.ai{background:linear-gradient(135deg,#0a84ff,#5e5ce6 55%,#bf5af2);color:#fff;box-shadow:0 6px 18px rgba(94,92,230,.5)}
-.db.ai.act{box-shadow:inset 0 0 14px rgba(255,255,255,.75),0 0 20px rgba(125,122,255,.9)}
-.db.ai svg{fill:currentColor;stroke-width:1}
+/* tool buttons */
+.db{--g:10,132,255;position:relative;border:0;color:var(--tx);transition:transform .2s,background .3s,box-shadow .3s}
+.db:active{transform:scale(.92)}
+.db.act{background:rgba(var(--g),.2);box-shadow:inset 0 0 12px rgba(var(--g),.7),inset 0 0 0 1px rgba(var(--g),.6)}
+.db.act:before{content:"";position:absolute;width:14px;height:2px;border-radius:2px;background:rgb(var(--g));box-shadow:0 0 8px 2px rgb(var(--g))}
+#listen{--g:175,82,255}#speak{--g:50,200,230}
 .db .i-off,.db.off .i-on{display:none}.db.off .i-off{display:block}.db.off{opacity:.55}
-#speak.auto:after{content:"";position:absolute;bottom:5px;inset-inline-end:5px;width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 6px #30d158}
-.sig{text-align:center;font-size:.66rem;color:var(--mut);padding:0 12px calc(8px + env(safe-area-inset-bottom,0px))}
+#speak.auto:after{content:"";position:absolute;inset-inline-end:8px;width:7px;height:7px;border-radius:50%;background:#30d158;box-shadow:0 0 6px #30d158}
 
 /* split view on wide screens */
 @media(min-width:820px) and (orientation:landscape){.board{max-width:1180px;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
-@media(max-height:620px){.sig,.key{display:none}.dock{margin-bottom:calc(12px + env(safe-area-inset-bottom,0px))}.board{grid-template-rows:minmax(0,1.2fr) minmax(0,1fr)}#tEn{display:none}}
-@media(max-height:480px){.di span{display:none}.db{width:40px;height:40px}.board{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);max-width:1180px}}
-@media(max-width:380px){.key{display:none}}
+@media(max-height:620px){.board{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr)}#tEn{display:none}}
 
 /* ===== sheets & popups ===== */
-.modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.sheet{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;color:var(--tx);background:color-mix(in srgb,var(--solid) 90%,transparent);border:1px solid var(--bd);border-radius:30px;padding:20px 16px;-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 var(--hi),0 24px 70px rgba(0,0,0,.4)}
+.modal{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.45);}
+.sheet{width:100%;max-width:560px;max-height:88vh;max-height:88dvh;overflow:auto;color:var(--tx);background:color-mix(in srgb,var(--solid) 90%,transparent);border:1px solid var(--bd);border-radius:30px;padding:20px 16px;box-shadow:inset 0 1px 0 var(--hi),0 24px 70px rgba(0,0,0,.4)}
 .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
 .sh h2{font-size:1.18rem;line-height:1.3}.sh .en{font-size:.82rem;color:var(--mut)}.gn{font-size:.76rem;color:var(--mut)}
 .x{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--ac2)}
@@ -229,43 +196,195 @@ button.bub{font:inherit;color:#fff}
 .sx{position:absolute;top:14px;inset-inline-start:14px;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff}
 .toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;z-index:10000;text-align:center;background:rgba(28,28,32,.94);color:#fff;border-radius:999px;padding:9px 18px;font-size:.84rem;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none;opacity:0;transform:translateY(10px);transition:.25s}
 .toast.on{opacity:1;transform:none}
-body.cam-on .toast{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px))}
-@media(max-width:620px){.mid .tips{grid-template-columns:1fr}.badge .en{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* ================= v5: app shell, nav, pages, performance (no backdrop blur) ================= */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{min-height:0;position:fixed;inset:0;width:100%}
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+:root,body[data-theme=dark]{--glass:rgba(24,24,30,.84)}
+body[data-theme=light]{--glass:rgba(255,255,255,.86)}
+:root{--navh:calc(82px + env(safe-area-inset-bottom,0px))}
+
+/* start screen: fits one screen */
+#home{position:fixed;inset:0;min-height:0;height:100%;height:100dvh;overflow:hidden;padding-bottom:var(--navh)}
+.hd{width:100%;max-width:640px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.25rem;font-weight:800;white-space:nowrap}
+.logo{position:relative;display:block;width:44px;height:44px}
+.logo:before{content:"";position:absolute;inset:-7px;border-radius:20px;background:radial-gradient(closest-side,rgba(10,132,255,.85),rgba(94,92,230,.45) 60%,transparent);animation:halo 2.6s ease-in-out infinite}
+.logo svg{position:relative;display:block;width:100%;height:100%;border-radius:12px}
+@keyframes halo{50%{opacity:.4;transform:scale(1.14)}}
+.lang{display:flex;gap:2px;height:36px;padding:3px;border-radius:999px;direction:ltr;font:700 .7rem 'Inter',sans-serif;align-items:center}
+.lang span{padding:4px 8px;border-radius:999px;color:var(--mut);line-height:1.4}
+.lang span.on{background:var(--ac);color:#fff}
+.mid{flex:1;min-height:0;width:100%;max-width:640px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(8px,2.4vh,20px);padding:8px 14px;text-align:center}
+#greet{font-size:clamp(1.7rem,min(9vw,5.6vh),3rem);font-weight:800;line-height:1.35}
+.sub{color:var(--mut);margin:0;max-width:440px;font-size:clamp(.86rem,2.1vh,1.02rem)}
+.tagline{max-width:520px;margin:0;font-family:'Amiri','Cairo',serif;font-weight:700;font-size:clamp(1.15rem,min(5.6vw,3.3vh),1.75rem);line-height:1.7;text-wrap:balance;background:linear-gradient(100deg,var(--tx) 5%,#4285f4 45%,#7c6cf0 70%,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[lang=en] .tagline{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;line-height:1.5}
+.tips2{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:start}
+.tips2 .tip{padding:clamp(10px,1.8vh,16px) 12px;border-radius:22px;min-width:0}
+.tips2 .tip i{margin-bottom:6px}
+.tips2 .tip p{font-size:clamp(.72rem,1.75vh,.84rem);line-height:1.55}
+@media(max-height:700px){.sub{display:none}}
+@media(max-height:640px){.tips2 .tip i{display:none}}
+@media(max-height:520px){.mid{gap:5px;padding-block:2px}#greet{font-size:1.25rem;line-height:1.4}.tagline{max-width:100%;font-size:1rem;line-height:1.5}.primary{padding:7px 22px}.tips2 .tip{padding:6px 12px}}
+@media(max-height:520px) and (min-width:600px){.hd,.mid{max-width:760px}}
+@media(max-width:360px){.brand{font-size:1.05rem}.logo{width:38px;height:38px}}
+
+/* floating navigation: translucent with a thin lit border */
+.nav{position:fixed;z-index:9500;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),420px);height:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:5px;border-radius:999px;background:linear-gradient(var(--glass),var(--glass)) padding-box,linear-gradient(100deg,rgba(10,132,255,.85),rgba(191,90,242,.75),rgba(100,210,255,.85)) border-box;border:1.5px solid transparent;box-shadow:0 8px 28px var(--sh),0 0 18px rgba(94,92,230,.35)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-size:.66rem;font-weight:700;line-height:1.35;min-width:0;transition:background .2s,color .2s,transform .2s}
+.nav button:active{transform:scale(.93)}
+.nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:var(--tx);background:var(--ac2);box-shadow:inset 0 0 12px rgba(10,132,255,.45)}
+.nav button.on svg{stroke:var(--ac)}
+.nav .gm svg{fill:url(#gg);stroke:none;filter:drop-shadow(0 0 5px rgba(125,122,255,.9))}
+.nav .gm.on svg{stroke:none}
+
+/* camera screen */
+#live{padding-bottom:var(--navh)}
+.top .g{gap:6px}
+.top .ic{width:38px;height:38px}
+.sel{max-width:132px;height:32px;border-radius:999px;border:1px solid var(--bd);background:var(--solid);color:var(--tx);font:inherit;font-size:.74rem;font-weight:700;padding:0 8px;outline:0;cursor:pointer}
+.sel:focus{border-color:var(--ac)}
+.sel option{background:var(--solid);color:var(--tx)}
+.bh{justify-content:space-between}
+.tools{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:7px;margin-top:5px;border-top:1px solid var(--bd)}
+.tools .db{width:100%;height:46px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--card);font-size:.62rem;font-weight:700;line-height:1.4}
+.tools .db svg{width:19px;height:19px}
+.tools .db.act:before{top:2px}
+.tools #speak.auto:after{top:6px;bottom:auto}
+.island{direction:inherit}
+.island i{animation-play-state:paused}.vp.hot .island i{animation-play-state:running}
+#frame:after{animation-play-state:paused}.vp.hot #frame:after,#frame.on:after{animation-play-state:running}
+#frame i{box-shadow:inset 0 0 14px rgba(94,92,230,.75),inset 0 0 5px rgba(100,210,255,.8);opacity:.6;transition:box-shadow .35s,opacity .35s}
+.vp.hot #frame i,#frame.on i{opacity:1;box-shadow:inset 0 0 26px rgba(191,90,242,.85),inset 0 0 9px rgba(100,210,255,.95)}
+@media(max-height:620px){.tools .db{height:40px}.tools .db span{display:none}}
+@media(max-height:480px){:root{--navh:60px}.nav{height:50px;bottom:5px}.nav span{display:none}.board{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}}
+@media(max-width:370px){.top{padding-inline:8px}.top .ic{width:34px;height:34px}.top .g{gap:4px}.lang span{padding:3px 5px}}
+
+/* popups above the pages; pages sit under the navigation */
+.modal{background:rgba(0,0,0,.72)}
+.sheet{background:var(--solid)}
+.modal.page{z-index:9000;display:flex;justify-content:center;align-items:stretch;padding:calc(10px + env(safe-area-inset-top,0px)) 12px var(--navh);background:radial-gradient(60% 34% at 12% 0,rgba(10,132,255,var(--aura)),transparent 70%),radial-gradient(55% 32% at 92% 8%,rgba(191,90,242,var(--aura)),transparent 70%),var(--bg);color:var(--tx)}
+.pg{width:100%;max-width:640px;min-height:0;display:flex;flex-direction:column}
+.pg .sh{align-items:center;margin-bottom:8px}
+.pg .sh h2{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.star{flex:none;width:28px;height:28px;fill:url(#gg);filter:drop-shadow(0 0 7px rgba(125,122,255,.95));animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.82) rotate(12deg)}}
+.gtx{background:linear-gradient(90deg,#4285f4,#7c6cf0 55%,#bf5af2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{flex:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none}
+.log{border-radius:20px}
+.m.a{border:1px solid rgba(124,108,240,.45)}
+.m.u{background:linear-gradient(135deg,#4285f4,#7c6cf0)}
+.glive{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0 4px;text-align:center}
+.orbw{position:relative;width:112px;height:92px;display:grid;place-items:center}
+.ring{position:absolute;width:84px;height:84px;border-radius:50%;background:radial-gradient(closest-side,rgba(124,108,240,.75),rgba(66,133,244,.3) 70%,transparent);transform:scale(calc(1 + var(--lvl,0)*.38));transition:transform .12s;opacity:.7}
+.orbb{position:relative;width:72px;height:72px;border-radius:50%;border:0;background:linear-gradient(135deg,#4285f4,#7c6cf0 55%,#bf5af2);color:#fff;display:grid;place-items:center;box-shadow:0 0 24px rgba(124,108,240,.7);transform:scale(calc(1 + var(--lvl,0)*.1));transition:transform .12s,box-shadow .3s}
+.orbb svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.glive.listen .orbb{box-shadow:0 0 34px #64d2ff,0 0 60px rgba(191,90,242,.7)}
+.glive.listen .ring{animation:halo 1.3s infinite}
+.glive.think .orbb{animation:twinkle .9s ease-in-out infinite}
+.glive.speak .ring{animation:halo .6s infinite}
+#lvState{font-size:.8rem;font-weight:700}
+#lvText{max-width:100%;min-height:0;max-height:3.2em;overflow:auto;font-size:.82rem;color:var(--mut);line-height:1.6}
+@media(max-height:620px){.orbw{height:68px}.orbb{width:56px;height:56px}.ring{width:64px;height:64px}.orbb svg{width:26px;height:26px}.chips{margin-bottom:2px}}
+@media(max-height:480px){.glive{flex-direction:row;justify-content:center;padding:0}.orbw{height:52px;width:64px}.orbb{width:44px;height:44px}.ring{width:50px;height:50px}.pg .sh{margin-bottom:2px}.chips{display:none}}
+.scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-bottom:8px}
+.sec{font-size:.92rem;margin:4px 2px 8px}
+.pg .quick{margin-bottom:14px}.pg .tips{grid-template-columns:1fr}
+.r small{font-family:'Cairo','Inter',sans-serif}
+.toast{bottom:calc(var(--navh) + 8px)}
+.toast{z-index:10000}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* test voice */
+.brand{min-width:0}
+.bname{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;min-width:0;line-height:1.35}
+.hd>.g{flex:none}
+.cta{display:flex;flex-direction:column;align-items:center;gap:8px}
+.voicet{border-radius:999px;padding:7px 16px;font-size:.8rem;font-weight:700;transition:transform .2s}
+.voicet:active{transform:scale(.95)}
+@media(max-height:520px){.cta{flex-direction:row;flex-wrap:wrap;justify-content:center}}
+/* online / offline switch */
+.net{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:999px;font-size:.72rem;font-weight:800;line-height:1.4;white-space:nowrap;transition:transform .2s,background .2s}
+.net:active{transform:scale(.93)}
+.net i{font-style:normal;font-size:.82rem}
+.net.on{background:rgba(48,209,88,.18);border:1px solid rgba(48,209,88,.8);color:#5fe481;box-shadow:0 0 12px rgba(48,209,88,.35)}
+.net.off{background:rgba(142,142,147,.22);border:1px solid rgba(142,142,147,.75);color:var(--mut);box-shadow:none}
+.net.lost{background:rgba(255,159,10,.18);border:1px solid rgba(255,159,10,.85);color:#ffb340;box-shadow:0 0 12px rgba(255,159,10,.35)}
+body[data-theme=light] .net.on{color:#0f6b2c}
+body[data-theme=light] .net.lost{color:#8a4b00}
+.offn{flex:none;margin:0;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,159,10,.6);background:rgba(255,159,10,.14);font-size:.72rem;font-weight:700;line-height:1.5;text-align:center}
+.pg .offn{align-self:center;margin:2px 0 4px}
+.offn.hidden{display:none}
+.top .net{height:34px}
+.hd{gap:8px}
+@media(max-width:430px){.hd{padding-inline:12px}.hd>.g{gap:5px}.hd .brand{gap:7px;font-size:1.05rem}.hd .logo{width:36px;height:36px}.hd .ic{width:34px;height:34px}.hd .lang span.on{display:none}.hd .lang span{color:var(--tx)}.net{padding:0 8px;gap:4px;font-size:.68rem}}
+@media(max-width:370px){.hd{padding-inline:9px;gap:5px}.hd>.g{gap:3px}.hd .brand{gap:5px;font-size:.96rem}.hd .logo{width:30px;height:30px}.hd .logo:before{inset:-5px}.hd .ic{width:30px;height:30px}.hd .ic svg{width:17px;height:17px}.net{padding:0 6px;font-size:.64rem}.top .net{height:32px;padding:0 6px}.top .lang span.on{display:none}.top .lang span{color:var(--tx)}}
+@media(max-height:480px){.pg .offn{display:none}}
+
+/* camera header: brand, network switch, controls */
+.top .brand{flex:none;gap:7px;font-size:1.05rem}
+.top .logo{width:32px;height:32px}
+.top .logo:before{inset:-5px}
+.top>.g{flex:none}
+@media(max-width:430px){.top{padding-inline:10px;gap:5px}.top .g{gap:4px}.top .ic{width:34px;height:34px}.top .lang span.on{display:none}.top .lang span{color:var(--tx)}}
+@media(max-width:370px){.top{padding-inline:7px;gap:3px}.top .brand{gap:4px;font-size:.92rem}.top .logo{width:27px;height:27px}.top .g{gap:3px}.top .ic{width:30px;height:30px}.top .ic svg{width:17px;height:17px}}
+
+/* about and privacy */
+.abt{max-width:440px}
+.abt .sh{align-items:center}
+.ab{padding:11px 14px;margin-top:8px;border-radius:18px;border:1px solid var(--bd);background:var(--card)}
+.ab small{display:block;color:var(--mut);font-size:.7rem;font-weight:700}
+.ab small[dir=ltr]{text-align:right}.ab small:empty{display:none}
+.ab b{display:inline-block;font-size:.96rem;line-height:1.7}
+.ab p{margin:4px 0 0;font-size:.84rem;line-height:1.85}
+.ab .fine{margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-size:.73rem;color:var(--mut)}
 </style>
 </head>
 <body data-theme="dark">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285f4"/><stop offset=".55" stop-color="#7c6cf0"/><stop offset="1" stop-color="#c86df0"/></linearGradient></defs></svg>
 <div id="glow" aria-hidden="true"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- START SCREEN -->
 <div id="home" class="screen">
  <header class="hd">
-  <span class="badge"><i>✦</i><span><b>تطوير وبرمجة: إسماعيل محمد</b> <span class="en">· Ismail Mohamed</span></span></span>
-  <button type="button" class="ic glass" id="theme2" aria-label="المظهر · Theme"><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"> <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63b0ff"/><stop offset="1" stop-color="#2a6ff0"/></linearGradient></defs> <rect width="120" height="120" rx="32" fill="url(#lg)"/> <g fill="#fff"> <rect x="30" y="58" width="60" height="42" rx="21"/> <rect x="33" y="42" width="11" height="32" rx="5.5"/> <rect x="47" y="30" width="11" height="44" rx="5.5"/> <rect x="61" y="27" width="11" height="47" rx="5.5"/> <rect x="75" y="36" width="11" height="38" rx="5.5"/> <rect x="16" y="60" width="11" height="28" rx="5.5" transform="rotate(-32 21.5 74)"/> </g> <path d="M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z" fill="#2f7bf5"/> <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".75"> <path d="M95 42q6 9 0 18"/><path d="M103 35q11 16 0 32"/> </g> </svg></span><span class="bname"><span class="gt" data-ar="نُطق AI" data-en="Nutq AI">نُطق AI</span></span></div>
+  <div class="g">
+   <button type="button" class="net glass" data-net><i aria-hidden="true">🌐</i><span data-ar="متصل" data-en="Online">متصل</span></button>
+   <button type="button" class="lang glass" data-lang aria-label="تغيير اللغة" data-lar="تغيير اللغة" data-len="Change language"><span data-l="ar">AR</span><span data-l="en">EN</span></button>
+   <button type="button" class="ic glass" id="infoBtn" aria-haspopup="dialog" data-lar="عن التطبيق والخصوصية" data-len="About and privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/></svg></button>
+   <button type="button" class="ic glass" data-theme-btn data-lar="المظهر" data-len="Theme"><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+  </div>
  </header>
  <main class="mid">
-  <div>
-   <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="نُطق AI"> <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63b0ff"/><stop offset="1" stop-color="#2a6ff0"/></linearGradient></defs> <rect width="120" height="120" rx="32" fill="url(#lg)"/> <g fill="#fff"> <rect x="30" y="58" width="60" height="42" rx="21"/> <rect x="33" y="42" width="11" height="32" rx="5.5"/> <rect x="47" y="30" width="11" height="44" rx="5.5"/> <rect x="61" y="27" width="11" height="47" rx="5.5"/> <rect x="75" y="36" width="11" height="38" rx="5.5"/> <rect x="16" y="60" width="11" height="28" rx="5.5" transform="rotate(-32 21.5 74)"/> </g> <path d="M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z" fill="#2f7bf5"/> <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".75"> <path d="M95 42q6 9 0 18"/><path d="M103 35q11 16 0 32"/> </g> </svg></div>
-   <h1><span class="gt">نُطق AI</span></h1>
-   <p class="sub">مترجم لغة الإشارة الذكي: حرّك يدك أمام الكاميرا ليظهر معناها مكتوباً ومنطوقاً.
-    <span class="en">Show a sign to your camera and hear it in words.</span></p>
-   <button class="primary" id="launch">🎥 بدء الكاميرا والترجمة / Start Camera</button>
-   <p class="note">الفيديو يُعالج على جهازك ولا يُرسل. نصوص Gemini تمر عبر الخادم، والميكروفون يستخدم خدمة الصوت في متصفحك.<br><span class="en">Video stays on your device. Gemini text and microphone speech may be processed online.</span></p>
-   <div class="tips" id="tipsHome" aria-label="إرشادات ونصائح الاستخدام"></div>
+  <p class="offn hidden" data-off role="status"></p>
+  <h1 id="greet" class="gt"></h1>
+  <p class="tagline" data-ar="«حين يبصر الذكاء الاصطناعي لغة الأيدي... يُولد صوتٌ بلا حدود.»" data-en="“When AI sees the language of hands... a limitless voice is born.”"></p>
+  <p class="sub" data-ar="حرّك يدك أمام الكاميرا ليظهر معناها مكتوباً ومنطوقاً." data-en="Show a sign to your camera to read and hear it."></p>
+  <div class="tips2" id="tipsHome"></div>
+  <div class="cta">
+   <button class="primary" id="launch" data-ar="🎥 بدء الكاميرا والترجمة" data-en="🎥 Start camera"></button>
+   <button type="button" class="voicet glass" id="voiceTest" data-ar="🔊 جرب نطق جملة ترحيبية" data-en="🔊 Test Voice Greeting">🔊 جرب نطق جملة ترحيبية</button>
   </div>
  </main>
- <footer class="ft"><b>تطوير وبرمجة: إسماعيل محمد | Developed by Ismail Mohamed</b><small>(Grade 10 / الصف الأول الثانوي)</small></footer>
 </div>
 
 <!-- CAMERA SCREEN -->
 <div id="live" class="screen hidden">
  <header class="top">
-  <div class="g"><button type="button" class="ic glass" id="back" aria-label="الرئيسية · Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button></div>
-   <button type="button" class="demo glass" id="demoBtn" aria-pressed="false" title="محاكاة توضيحية لا تستخدم الكاميرا">تجربة حية</button>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"> <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63b0ff"/><stop offset="1" stop-color="#2a6ff0"/></linearGradient></defs> <rect width="120" height="120" rx="32" fill="url(#lg2)"/> <g fill="#fff"> <rect x="30" y="58" width="60" height="42" rx="21"/> <rect x="33" y="42" width="11" height="32" rx="5.5"/> <rect x="47" y="30" width="11" height="44" rx="5.5"/> <rect x="61" y="27" width="11" height="47" rx="5.5"/> <rect x="75" y="36" width="11" height="38" rx="5.5"/> <rect x="16" y="60" width="11" height="28" rx="5.5" transform="rotate(-32 21.5 74)"/> </g> <path d="M60 71l3.4 7.6 7.6 3.4-7.6 3.4L60 93l-3.4-7.6L49 82l7.6-3.4z" fill="#2f7bf5"/> <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="4" opacity=".75"> <path d="M95 42q6 9 0 18"/><path d="M103 35q11 16 0 32"/> </g> </svg></span><span class="bname"><span class="gt" data-ar="نُطق AI" data-en="Nutq AI">نُطق AI</span></span></div>
+  <button type="button" class="net glass" data-net><i aria-hidden="true">🌐</i><span data-ar="متصل" data-en="Online">متصل</span></button>
+  <div class="g"><button type="button" class="lang glass" data-lang data-lar="تغيير اللغة" data-len="Change language"><span data-l="ar">AR</span><span data-l="en">EN</span></button></div>
   <div class="g">
-   <button type="button" class="ic glass" id="mute" aria-pressed="true" aria-label="الصوت التلقائي · Auto-voice"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
-   <button type="button" class="ic glass" id="theme" aria-label="المظهر · Theme"><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
+   <button type="button" class="ic glass" id="mute" aria-pressed="true" data-lar="الصوت التلقائي" data-len="Auto voice"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg></button>
+   <button type="button" class="ic glass" data-theme-btn data-lar="المظهر" data-len="Theme"><svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></button>
   </div>
  </header>
 
@@ -277,80 +396,84 @@ body.cam-on .toast{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px))}
     <canvas id="cv"></canvas>
     <div class="ov" id="ov"><div>
      <div class="spin" id="spin"></div>
-     <h2 id="ovT">جارٍ التحميل…</h2><p class="en" id="ovE">Loading…</p>
-     <button class="primary hidden" id="retry">إعادة المحاولة / Retry</button>
+     <h2 id="ovT"></h2>
+     <button class="primary hidden" id="retry" data-ar="إعادة المحاولة" data-en="Retry"></button>
     </div></div>
    </div>
    <div id="frame" aria-hidden="true"><i></i></div>
-   <div class="island" aria-label="حالة الذكاء الاصطناعي ودقة التعرف · AI status and confidence"><i aria-hidden="true"></i><span id="isT">جاهز</span><b id="cNum">0%</b></div>
-   <button type="button" class="vb dk" id="flash" aria-label="الفلاش · Flash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></button>
-   <button type="button" class="vb dk" id="flip" aria-label="قلب الكاميرا · Switch camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/></svg></button>
-   <div class="subs dk" aria-live="polite">
-    <div id="tAr">…</div><div id="tEn" class="en">Show a hand sign</div>
+   <div class="island" data-lar="حالة الذكاء الاصطناعي ودقة التعرف" data-len="AI status and confidence"><i aria-hidden="true"></i><span id="isT"></span><b id="cNum">0%</b></div>
+   <button type="button" class="vb dk" id="flash" data-lar="الفلاش" data-len="Flash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 8-12h-6z"/></svg></button>
+<button type="button" class="vb dk" id="flip" data-lar="قلب الكاميرا" data-len="Switch camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/></svg></button>
+<div class="subs dk" aria-live="polite">
+    <div id="tAr" dir="auto">…</div><div id="tEn" dir="auto"></div>
     <div class="conf" aria-hidden="true"><i id="cBar"></i></div>
     <div class="hold" aria-hidden="true"><i id="hBar"></i></div>
    </div>
   </div>
  </main>
 
- <section class="bento glass" aria-label="المحادثة الحية · Live conversation">
-  <div class="bh"><h2>المحادثة الحية</h2><canvas id="wave" aria-hidden="true"></canvas><div class="key"><span>إشارة</span><span>صوت</span></div></div>
+ <section class="bento glass" data-lar="المحادثة الحية" data-len="Live conversation">
+  <div class="bh"><h2 data-ar="المحادثة الحية" data-en="Live chat"></h2><canvas id="wave" aria-hidden="true"></canvas><select class="sel" data-out data-lar="لغة الترجمة والنطق" data-len="Translation and voice language"></select></div>
   <div class="talk" id="talk">
    <div id="feed" aria-live="polite"></div>
-   <div class="quick" id="quick" aria-label="جمل سريعة · Quick phrases"><p>جمل سريعة · اضغط لتُقرأ فوراً</p>
-    <button type="button" data-en="Hello, how are you?">مرحباً، كيف حالك؟</button>
-    <button type="button" data-en="I need medical help">أحتاج إلى مساعدة طبية</button>
-    <button type="button" data-en="Where is the nearest pharmacy?">أين أقرب صيدلية؟</button>
-    <button type="button" data-en="Thank you very much">شكراً جزيلاً لك</button>
-   </div>
-   <div class="gem hidden" id="gem" aria-live="polite"><div class="av">✦</div><div class="msg"><small id="gemTag"></small><div id="gemRef"></div><div id="gemRep"></div></div></div>
+   <div class="quick" id="quick"><p data-ar="جمل سريعة · اضغط لتُقرأ فوراً" data-en="Quick phrases · tap to speak"></p></div>
+   <div class="gem hidden" id="gem" aria-live="polite"><div class="av">✦</div><div class="msg"><small id="gemTag" data-ar="Gemini يفكر…" data-en="Gemini is thinking…"></small><div>…</div></div></div>
    <div class="sent"><div id="sentW"></div></div>
-   <section class="bub voice heard hidden" id="heard" aria-label="كلام الطرف الآخر · Heard speech">
-    <div class="hh"><i class="dot" aria-hidden="true"></i><span id="hStat" role="status"></span><button type="button" id="hBig" aria-label="تكبير النص · Enlarge">⤢ تكبير</button><button type="button" id="hClr">مسح</button><button type="button" id="hX" aria-label="إغلاق · Close">✕</button></div>
+   <section class="bub voice heard hidden" id="heard" data-lar="كلام الطرف الآخر" data-len="Heard speech">
+    <div class="hh"><i class="dot" aria-hidden="true"></i><span id="hStat" role="status"></span><button type="button" id="hBig" data-ar="⤢ تكبير" data-en="⤢ Enlarge"></button><button type="button" id="hClr" data-ar="مسح" data-en="Clear"></button><button type="button" id="hX" data-lar="إغلاق" data-len="Close">✕</button></div>
     <div id="hText" dir="auto" aria-live="polite"></div>
    </section>
   </div>
+  <div class="tools">
+   <button type="button" class="db" id="camBtn"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><path d="M3 3l18 18"/></svg><span data-ar="الكاميرا" data-en="Camera"></span></button>
+   <button type="button" class="db auto" id="speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg><span data-ar="نُطق" data-en="Speak"></span></button>
+   <button type="button" class="db" id="listen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span data-ar="تحدّث" data-en="Listen"></span></button>
+   <button type="button" class="db" id="sentX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-ar="مسح" data-en="Clear"></span></button>
+  </div>
  </section>
  </div>
-
- <nav class="dock glass" aria-label="أدوات التحكم · Controls">
-  <div class="di"><button type="button" class="db" id="camBtn" aria-label="تشغيل/إيقاف الكاميرا · Camera"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><path d="M3 3l18 18"/></svg></button><span>الكاميرا</span></div>
-  <div class="di"><button type="button" class="db auto" id="speak" aria-label="نطق الجملة · Speak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button><span>نُطق</span></div>
-  <div class="di"><button type="button" class="db ai" id="ask" aria-haspopup="dialog" aria-label="ذكاء Gemini · Gemini AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></button><span>Gemini</span></div>
-  <div class="di"><button type="button" class="db" id="listen" aria-pressed="false" aria-label="استماع للطرف الآخر · Listen (speech to text)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button><span>تحدّث</span></div>
-  <div class="di"><button type="button" class="db" id="sentX" aria-label="مسح النص · Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span>مسح</span></div>
- </nav>
- <div class="sig">تطوير وبرمجة: إسماعيل محمد | الصف الأول الثانوي</div>
 </div>
 
-<!-- GEMINI CHAT SHEET -->
-<div class="modal bs hidden" id="chat" role="dialog" aria-modal="true" aria-labelledby="cTitle">
- <div class="sheet chat">
+<!-- GEMINI PAGE -->
+<div class="modal page hidden" id="chat" role="dialog" aria-labelledby="cTitle">
+ <div class="pg">
   <div class="sh">
-   <div><h2 id="cTitle">✦ مساعد Gemini</h2><div class="en">Ask about signs, or refine your sentence</div></div>
-   <button type="button" class="x" id="cClose" aria-label="إغلاق · Close">✕</button>
+   <h2 id="cTitle"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11C7 11 11 7 12 1z"/></svg><span class="gtx">Gemini</span></h2>
+   <select class="sel" data-out data-lar="لغة الترجمة والنطق" data-len="Translation and voice language"></select>
+   <button type="button" class="x" id="cClose" data-lar="إغلاق" data-len="Close">✕</button>
   </div>
   <div class="chips">
-   <button type="button" id="cRef">✦ حسّن جملتي</button>
-   <button type="button" id="reply" aria-haspopup="dialog">💬 رد سريع</button>
-   <button type="button" id="guide" aria-haspopup="dialog">🤟 الإشارات</button>
-   <button type="button" data-q="ما هي الإشارات المدعومة؟">❓ ما المدعوم؟</button>
-   <button type="button" data-q="كيف أستخدم الموقع؟">📘 طريقة الاستخدام</button>
+   <button type="button" id="cRef" data-ar="✦ حسّن جملتي" data-en="✦ Refine my sentence"></button>
+   <button type="button" id="reply" data-ar="💬 رد مكتوب" data-en="💬 Big reply"></button>
+   <button type="button" data-qar="ما هي الإشارات المدعومة؟" data-qen="Which signs are supported?" data-ar="❓ ما المدعوم؟" data-en="❓ Supported signs"></button>
+   <button type="button" data-qar="كيف أستخدم الموقع؟" data-qen="How do I use the app?" data-ar="📘 طريقة الاستخدام" data-en="📘 How to use"></button>
   </div>
+  <p class="offn hidden" data-off role="status"></p>
   <div class="log" id="chatLog" aria-live="polite"></div>
-  <div class="crow"><textarea id="cIn" rows="1" maxlength="500" dir="auto" placeholder="اسألني أو اكتب رسالة…" aria-label="رسالة · Message"></textarea><button type="button" id="cGo" aria-label="إرسال · Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div>
+  <div class="glive" id="glive">
+   <div class="orbw"><i class="ring" aria-hidden="true"></i><button type="button" class="orbb" id="lvBtn" aria-pressed="false" data-lar="محادثة صوتية مباشرة" data-len="Live voice chat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></div>
+   <div><div id="lvState" role="status"></div><div id="lvText" dir="auto"></div></div>
+  </div>
+  <div class="crow"><textarea id="cIn" rows="1" maxlength="500" dir="auto" data-par="اسألني أو اكتب رسالة…" data-pen="Ask or type a message…" data-lar="رسالة" data-len="Message"></textarea><button type="button" id="cGo" data-lar="إرسال" data-len="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"/></svg></button></div>
  </div>
 </div>
 
-<!-- GUIDE MODAL -->
-<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
- <div class="sheet">
+<!-- GUIDE PAGE -->
+<div class="modal page hidden" id="modal" role="dialog" aria-labelledby="mTitle">
+ <div class="pg">
   <div class="sh">
-   <div><h2 id="mTitle">الإشارات المدعومة</h2><div class="en">Supported hand signs &amp; tips</div><div class="gn">أشكال مبسطة خاصة بالتطبيق، وليست الإشارات الرسمية للغة الإشارة.</div></div>
-   <button type="button" class="x" id="mClose" aria-label="إغلاق · Close">✕</button>
+   <h2 id="mTitle" data-ar="دليل الإشارات والجمل" data-en="Signs &amp; phrases"></h2>
+   <select class="sel" data-out data-lar="لغة الترجمة والنطق" data-len="Translation and voice language"></select>
+   <button type="button" class="x" id="mClose" data-lar="إغلاق" data-len="Close">✕</button>
   </div>
-  <div class="ref" id="gl"></div>
-  <div class="tips" id="tipsModal"></div>
+  <div class="scroll">
+   <h3 class="sec" data-ar="جمل سريعة" data-en="Quick phrases"></h3>
+   <div class="quick" id="quick2"></div>
+   <h3 class="sec" data-ar="الإشارات المدعومة" data-en="Supported signs"></h3>
+   <p class="gn" data-ar="أشكال مبسطة خاصة بالتطبيق، وليست الإشارات الرسمية للغة الإشارة." data-en="Simplified shapes made for this app, not official sign language signs."></p>
+   <div class="ref" id="gl"></div>
+   <div class="tips" id="tipsModal"></div>
+  </div>
  </div>
 </div>
 
@@ -358,53 +481,91 @@ body.cam-on .toast{bottom:auto;top:calc(62px + env(safe-area-inset-top,0px))}
 <div class="modal hidden" id="rModal" role="dialog" aria-modal="true" aria-labelledby="rTitle">
  <div class="sheet">
   <div class="sh">
-   <div><h2 id="rTitle">رد سريع</h2><div class="en">Quick reply</div></div>
-   <button type="button" class="x" id="rX" aria-label="إغلاق · Close">✕</button>
+   <h2 id="rTitle" data-ar="رد مكتوب" data-en="Big reply"></h2>
+   <button type="button" class="x" id="rX" data-lar="إغلاق" data-len="Close">✕</button>
   </div>
-  <textarea id="rIn" maxlength="500" dir="auto" placeholder="اكتب رداً أو تحدّث · Type or speak a reply" aria-label="نص الرد · Reply text"></textarea>
+  <textarea id="rIn" maxlength="500" dir="auto" data-par="اكتب رداً أو تحدّث" data-pen="Type or speak a reply" data-lar="نص الرد" data-len="Reply text"></textarea>
   <div class="ract">
-   <button type="button" id="rMic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span id="rMicT">تحدّث / Speak</span></button>
-   <button type="button" id="rGo">عرض الرد / Show Reply</button>
+   <button type="button" id="rMic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span id="rMicT"></span></button>
+   <button type="button" id="rGo" data-ar="عرض الرد" data-en="Show reply"></button>
   </div>
   <div id="rStat" role="status" aria-live="polite"></div>
  </div>
 </div>
 
 <!-- BIG REPLY -->
-<div class="modal hidden" id="big" role="dialog" aria-modal="true" aria-label="رد الطرف الآخر · Reply">
+<div class="modal hidden" id="big" role="dialog" aria-modal="true" data-lar="رد الطرف الآخر" data-len="Reply">
  <div class="big">
-  <button type="button" class="sx" id="bigX" aria-label="إغلاق · Close">✕</button>
-  <small>رد الطرف الآخر · Reply</small>
+  <button type="button" class="sx" id="bigX" data-lar="إغلاق" data-len="Close">✕</button>
+  <small data-ar="رد الطرف الآخر" data-en="Reply"></small>
   <div id="bigT" dir="auto" aria-live="assertive"></div>
  </div>
 </div>
+
+<!-- ABOUT & PRIVACY -->
+<div class="modal hidden" id="about" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+ <div class="sheet abt">
+  <div class="sh">
+   <h2 id="aTitle" data-ar="عن التطبيق والخصوصية" data-en="About &amp; Privacy"></h2>
+   <button type="button" class="x" id="aX" data-lar="إغلاق" data-len="Close">✕</button>
+  </div>
+  <div class="ab"><small data-ar="اسم التطبيق" data-en="App name"></small><b class="gt" dir="auto" data-ar="نُطق AI (Nutq AI)" data-en="Nutq AI (نُطق AI)"></b></div>
+  <div class="ab"><small data-ar="تطوير وبرمجة" data-en="Development"></small><b data-ar="إسماعيل محمد" data-en="Developed by Ismail Mohamed"></b><small dir="ltr" data-ar="(Developed by Ismail Mohamed)" data-en=""></small></div>
+  <div class="ab"><small data-ar="سياسة الخصوصية والأمان" data-en="Privacy &amp; security policy"></small>
+   <p data-ar="تتم معالجة الفيديو والتعرف على لغة الإشارة محلياً بالكامل على جهازك لحماية خصوصيتك، ولا يتم تخزين أو إرسال أي صور. يتم استخدام الاتصال فقط عند التحدث مع Gemini أو استخدام النطق الصوتي." data-en="Video processing and sign recognition happen entirely on your device to protect your privacy, and no images are stored or sent. A connection is used only when you talk with Gemini or use voice features."></p>
+   <p class="fine" data-ar="للتوضيح: في الوضع المتصل تُرسل كلمات جملتك (نصاً فقط) إلى Gemini لتحسينها، وقد يُعالج صوت الميكروفون عبر خدمة التعرف على الصوت، كما تُحمَّل مكتبة تتبّع اليد والخطوط من الإنترنت." data-en="To be precise: in online mode the words of your sentence (text only) are sent to Gemini to refine it, microphone audio may be processed by the speech recognition service, and the hand-tracking library and fonts are downloaded from the internet."></p>
+  </div>
+ </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" data-lar="التنقل" data-len="Navigation">
+ <button type="button" id="nHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg><span data-ar="الرئيسية" data-en="Home"></span></button>
+ <button type="button" id="nCam"><svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-ar="الكاميرا" data-en="Camera"></span></button>
+ <button type="button" id="ask" class="gm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1c1 6 5 10 11 11-6 1-10 5-11 11-1-6-5-10-11-11C7 11 11 7 12 1z"/></svg><span>Gemini</span></button>
+ <button type="button" id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 013-2h13v15H7a3 3 0 00-3 3zM4 21a3 3 0 013-3h13v3zM9 8h7M9 12h5"/></svg><span data-ar="الدليل" data-en="Guide"></span></button>
+</nav>
 
 <script>
 const $=id=>document.getElementById(id);
 const HV='0.4.1675469240';
 const CDN=`https://cdn.jsdelivr.net/npm/@mediapipe/hands@${HV}/`;
-const G={
- hello:{ar:'مرحباً',en:'Hello',e:'🖐️',h:'كف مفتوح',say:'مرحباً بك'},
- thanks:{ar:'شكراً',en:'Thank You',e:'✌️',h:'السبابة والوسطى',say:'شكراً جزيلاً لك'},
- yes:{ar:'نعم',en:'Yes',e:'👍',h:'الإبهام لأعلى',say:'نعم، موافق'},
- no:{ar:'لا',en:'No',e:'👎',h:'الإبهام لأسفل',say:'لا، شكراً'},
- help:{ar:'أحتاج مساعدة',en:'I need help',e:'✊',h:'قبضة مغلقة',say:'من فضلك، أحتاج إلى مساعدة'},
- water:{ar:'ماء',en:'Water',e:'💧',h:'السبابة والوسطى والبنصر',say:'أريد ماءً من فضلك'},
- food:{ar:'طعام',en:'Food',e:'🍽️',h:'ضم أطراف الأصابع مع الإبهام',say:'أريد طعاماً من فضلك'},
- love:{ar:'أحبك',en:'I love you',e:'🤟',h:'الإبهام والسبابة والخنصر',say:'أنا أحبك'},
- wait:{ar:'لحظة من فضلك',en:'One Moment',e:'☝️',h:'السبابة فقط',say:'لحظة من فضلك'}
-};
-$('gl').innerHTML=Object.entries(G).map(([k,v])=>`<div class="r" id="g_${k}"><em>${v.e}</em><span>${v.ar}</span><small>${v.en}</small><span class="how">${v.h}</span></div>`).join('');
-const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
 
-/* ---------- Tips (welcome screen + guide modal) ---------- */
-const TIPS=[
- {i:'💡',ta:'الإضاءة',te:'Lighting',a:'تأكد من وجود إضاءة جيدة أمامك وابتعد عن الكاميرا بمقدار ذراع.',e:"Ensure good front lighting and sit at arm's length."},
- {i:'✋',ta:'الوضوح',te:'Hand Clarity',a:'أظهر يداً واحدة بوضوح داخل الإطار وثبّت الإشارة نصف ثانية حتى يمتلئ الشريط الأخضر.',e:'Show one hand and hold the sign for half a second.'},
- {i:'⌨️',ta:'الاختصارات',te:'Shortcuts',a:'اضغط على أي زر في الكيبورد لتفعيل التفاعل الضوئي، أو مسطرة المسافات لكتم الصوت.',e:'Press any key for the Gemini glow, or Spacebar to mute/unmute.'}
+/* ---------- Languages ---------- */
+/* column order used by every translation row below */
+const CODES=['ar','en','fr','de','es','it','tr','zh','ja','ru'];
+const LANGS={ar:['ar-EG','العربية','Arabic'],en:['en-US','الإنجليزية','English'],fr:['fr-FR','الفرنسية','French'],de:['de-DE','الألمانية','German'],es:['es-ES','الإسبانية','Spanish'],it:['it-IT','الإيطالية','Italian'],tr:['tr-TR','التركية','Turkish'],zh:['zh-CN','الصينية','Chinese'],ja:['ja-JP','اليابانية','Japanese'],ru:['ru-RU','الروسية','Russian']};
+let ui='ar',outLang='ar',outChosen=false;
+const T=(ar,en)=>ui==='ar'?ar:en;
+const tr=(row,lang=outLang)=>row[CODES.indexOf(lang)];
+const joiner=l=>l==='ar'?'، ':l==='zh'||l==='ja'?'、':', ';
+const stopper=l=>l==='zh'||l==='ja'?'。':'.';
+const row=s=>s.split('|');
+
+/* ---------- Signs: w = word shown, s = sentence spoken ---------- */
+const G={
+ hello:{e:'🖐️',h:['كف مفتوح','Open palm'],w:row('مرحباً|Hello|Bonjour|Hallo|Hola|Ciao|Merhaba|你好|こんにちは|Привет'),s:row('مرحباً بك|Hello there|Bonjour à vous|Hallo zusammen|Hola, un gusto|Ciao a tutti|Merhaba size|你好呀|こんにちは、どうも|Здравствуйте')},
+ thanks:{e:'✌️',h:['السبابة والوسطى','Index and middle fingers'],w:row('شكراً|Thank you|Merci|Danke|Gracias|Grazie|Teşekkürler|谢谢|ありがとう|Спасибо'),s:row('شكراً جزيلاً لك|Thank you very much|Merci beaucoup|Vielen Dank|Muchas gracias|Grazie mille|Çok teşekkür ederim|非常感谢你|どうもありがとうございます|Большое спасибо')},
+ yes:{e:'👍',h:['الإبهام لأعلى','Thumb up'],w:row('نعم|Yes|Oui|Ja|Sí|Sì|Evet|是的|はい|Да'),s:row('نعم، موافق|Yes, I agree|Oui, je suis d’accord|Ja, einverstanden|Sí, de acuerdo|Sì, sono d’accordo|Evet, katılıyorum|是的，我同意|はい、賛成です|Да, согласен')},
+ no:{e:'👎',h:['الإبهام لأسفل','Thumb down'],w:row('لا|No|Non|Nein|No|No|Hayır|不|いいえ|Нет'),s:row('لا، شكراً|No, thank you|Non, merci|Nein, danke|No, gracias|No, grazie|Hayır, teşekkürler|不用了，谢谢|いいえ、結構です|Нет, спасибо')},
+ help:{e:'✊',h:['قبضة مغلقة','Closed fist'],w:row('أحتاج مساعدة|I need help|J’ai besoin d’aide|Ich brauche Hilfe|Necesito ayuda|Ho bisogno di aiuto|Yardıma ihtiyacım var|我需要帮助|助けが必要です|Мне нужна помощь'),s:row('من فضلك، أحتاج إلى مساعدة|Please, I need help|S’il vous plaît, aidez-moi|Bitte, ich brauche Hilfe|Por favor, necesito ayuda|Per favore, ho bisogno di aiuto|Lütfen, yardıma ihtiyacım var|请帮帮我|助けてください|Пожалуйста, помогите мне')},
+ water:{e:'💧',h:['السبابة والوسطى والبنصر','Index, middle and ring fingers'],w:row('ماء|Water|Eau|Wasser|Agua|Acqua|Su|水|水|Вода'),s:row('أريد ماءً من فضلك|I would like some water, please|De l’eau, s’il vous plaît|Wasser, bitte|Quiero agua, por favor|Vorrei dell’acqua, per favore|Su istiyorum, lütfen|请给我水|お水をください|Воды, пожалуйста')},
+ food:{e:'🍽️',h:['ضم أطراف الأصابع مع الإبهام','Fingertips gathered on the thumb'],w:row('طعام|Food|Nourriture|Essen|Comida|Cibo|Yemek|食物|食べ物|Еда'),s:row('أريد طعاماً من فضلك|I would like some food, please|J’aimerais manger, s’il vous plaît|Etwas zu essen, bitte|Quiero comida, por favor|Vorrei del cibo, per favore|Yemek istiyorum, lütfen|请给我一些食物|食べ物をください|Еды, пожалуйста')},
+ love:{e:'🤟',h:['الإبهام والسبابة والخنصر','Thumb, index and little finger'],w:row('أحبك|I love you|Je t’aime|Ich liebe dich|Te quiero|Ti voglio bene|Seni seviyorum|我爱你|愛しています|Я тебя люблю'),s:row('أنا أحبك|I love you|Je t’aime|Ich liebe dich|Te quiero mucho|Ti voglio bene|Seni seviyorum|我爱你|愛しています|Я тебя люблю')},
+ wait:{e:'☝️',h:['السبابة فقط','Index finger only'],w:row('لحظة من فضلك|One moment|Un instant|Einen Moment|Un momento|Un momento|Bir dakika|请稍等|少々お待ちください|Минутку'),s:row('لحظة من فضلك|One moment, please|Un instant, s’il vous plaît|Einen Moment, bitte|Un momento, por favor|Un momento, per favore|Bir dakika lütfen|请稍等一下|少々お待ちください|Минутку, пожалуйста')}
+};
+const PHRASES=[
+ row('مرحباً، كيف حالك؟|Hello, how are you?|Bonjour, comment ça va ?|Hallo, wie geht es dir?|Hola, ¿cómo estás?|Ciao, come stai?|Merhaba, nasılsın?|你好，你好吗？|こんにちは、お元気ですか？|Привет, как дела?'),
+ row('أحتاج إلى مساعدة طبية|I need medical help|J’ai besoin d’une aide médicale|Ich brauche medizinische Hilfe|Necesito ayuda médica|Ho bisogno di assistenza medica|Tıbbi yardıma ihtiyacım var|我需要医疗帮助|医療の助けが必要です|Мне нужна медицинская помощь'),
+ row('أين أقرب صيدلية؟|Where is the nearest pharmacy?|Où est la pharmacie la plus proche ?|Wo ist die nächste Apotheke?|¿Dónde está la farmacia más cercana?|Dov’è la farmacia più vicina?|En yakın eczane nerede?|最近的药店在哪里？|一番近い薬局はどこですか？|Где ближайшая аптека?'),
+ row('شكراً جزيلاً لك|Thank you very much|Merci beaucoup|Vielen Dank|Muchas gracias|Grazie mille|Çok teşekkür ederim|非常感谢|どうもありがとうございます|Большое спасибо')
 ];
-const tipsHTML=TIPS.map(t=>`<article class="tip"><i>${t.i}</i><h3>${t.ta}<span class="en">${t.te}</span></h3><p>${t.a}</p><p class="en">${t.e}</p></article>`).join('');
-$('tipsHome').innerHTML=tipsHTML;$('tipsModal').innerHTML=tipsHTML;
+const CONN=[[0,1],[1,2],[2,3],[3,4],[0,5],[5,6],[6,7],[7,8],[5,9],[9,10],[10,11],[11,12],[9,13],[13,14],[14,15],[15,16],[13,17],[17,18],[18,19],[19,20],[0,17]];
+const TIPS=[
+ {i:'💡',t:['الإضاءة','Lighting'],p:['إضاءة جيدة أمامك، وابتعد عن الكاميرا بمقدار ذراع.',"Good light in front of you, at arm's length."]},
+ {i:'✋',t:['الوضوح','Clarity'],p:['يد واحدة واضحة داخل الإطار، وثبّتها نصف ثانية.','One clear hand in frame, held for half a second.']},
+ {i:'⌨️',t:['الاختصارات','Shortcuts'],p:['أي زر في الكيبورد يفعّل التوهج، ومسطرة المسافات تكتم الصوت.','Any key triggers the glow; Space mutes or unmutes.']}
+];
 
 /* ---------- Gesture logic: joint angles + fuzzy templates + time-based hold ---------- */
 /*GESTURE-START*/
@@ -503,131 +664,160 @@ function stabilizer(){
 }
 /*GESTURE-END*/
 
+/* ---------- Small DOM helpers: every bilingual text lives in data-ar / data-en ---------- */
+function setT(el,ar,en){el.dataset.ar=ar;el.dataset.en=en;el.textContent=T(ar,en);return el}
+function mk(tag,cls,ar,en){const e=document.createElement(tag);if(cls)e.className=cls;if(ar!==undefined)setT(e,ar,en===undefined?ar:en);if(tag==='button')e.type='button';return e}
+
+/* ---------- Network mode: the user's choice, overridden automatically when the device loses the network ---------- */
+let netPref=true;
+const isOnline=()=>netPref&&navigator.onLine!==false;
+const OFF_VOICE=['الصوت إلى نص يحتاج الوضع المتصل 🌐','Voice input needs online mode 🌐'];
+
 /* ---------- Speech + mute ---------- */
 const canTalk='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
 let talkU=null,energy=0,hearing=false,muted=false,voices=[],lastSpeak=0,lastSpoken=null,holdU=null,holdT,recOn=false;
 const loadV=()=>voices=speechSynthesis.getVoices();
-if(canTalk){loadV();speechSynthesis.onvoiceschanged=loadV;}
+if(canTalk){loadV();speechSynthesis.onvoiceschanged=loadV;
+ /* Android and iOS only allow speech after a touch: unlock it on the first one */
+ addEventListener('pointerdown',()=>{loadV();if(!speechSynthesis.speaking)speechSynthesis.speak(new SpeechSynthesisUtterance(''))},{once:true});
+}
 function release(){holdU=null;clearTimeout(holdT)}
 function hush(){release();talkU=null;if(canTalk)speechSynthesis.cancel()}
-/* ar = Arabic text, en = fallback when no Arabic voice, force = ignore mute, hold = don't let auto signs cut it off */
-function utter(ar,en,force,hold){
- if(muted&&!force)return false;
+const findVoice=l=>{const m=voices.filter(v=>v.lang.toLowerCase().replace('_','-').split('-')[0]===l);
+ const pool=isOnline()?m:m.filter(v=>v.localService!==false); /* offline: on-device voices only */
+ return pool.find(v=>v.lang.replace('_','-')===LANGS[l][0])||pool[0]};
+/* force = ignore mute, hold = don't let auto signs cut it off */
+function utter(text,lang=outLang,force,hold){
+ if(!text||(muted&&!force))return false;
  if(hearing){if(!force)return false;stopListen()} /* never talk into the open mic */
- if(!canTalk){if(force)toast('🔇 المتصفح لا يدعم النطق · Speech not supported');return false}
+ if(!canTalk){if(force)toast('🔇 النطق غير مدعوم هنا','🔇 Speech is not supported here');return false}
  if(!voices.length)loadV();
- const v=voices.find(x=>x.lang==='ar-EG')||voices.find(x=>x.lang==='ar-SA')||voices.find(x=>x.lang.startsWith('ar'));
- const useEn=!v&&!!en&&voices.length>0;
- const u=new SpeechSynthesisUtterance(useEn?en:ar);
- if(v){u.voice=v;u.lang=v.lang}else u.lang=useEn?'en-US':'ar-SA';
- if(!v&&!en&&voices.length&&force)toast('⚠️ لا يوجد صوت عربي على هذا الجهاز · No Arabic voice installed');
+ const v=findVoice(lang),u=new SpeechSynthesisUtterance(text);
+ if(v){u.voice=v;u.lang=v.lang}else{u.lang=LANGS[lang][0];if(voices.length&&force)toast('⚠️ لا يوجد صوت لهذه اللغة على الجهاز','⚠️ No voice for this language on this device')}
  hush();
- if(hold){holdU=u;u.onend=u.onerror=()=>{if(holdU===u)release()};holdT=setTimeout(release,Math.min(20000,2000+ar.length*120))}
- talkU=u;const quiet=()=>{if(talkU===u)talkU=null};
+ if(hold){holdU=u;holdT=setTimeout(release,Math.min(20000,2000+text.length*120))}
+ talkU=u;const quiet=()=>{if(talkU===u)talkU=null;if(holdU===u)release()};
  u.addEventListener('end',quiet);u.addEventListener('error',quiet);u.addEventListener('boundary',()=>energy=1);
- setTimeout(quiet,Math.min(30000,2500+u.text.length*140)); /* some browsers never fire 'end' */
+ setTimeout(quiet,Math.min(30000,2500+text.length*140)); /* some devices never fire 'end' */
  speechSynthesis.speak(u);lastSpeak=Date.now();
  return true;
 }
-function speak(k){if(utter(G[k].ar,G[k].en,false,false))lastSpoken=k}
+function speak(k){if(utter(tr(G[k].w),outLang,false,false))lastSpoken=k}
 let tt;
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+function toast(ar,en){const t=$('toast');setT(t,ar,en);t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
 function setMute(m){
  muted=m;if(m)hush();
  $('mute').classList.toggle('off',m);$('speak').classList.toggle('auto',!m);$('mute').setAttribute('aria-pressed',!m);
- toast(m?'🔇 الصوت التلقائي متوقف · Auto-Voice off':'🔊 الصوت التلقائي يعمل · Auto-Voice on');
+ toast(m?'🔇 الصوت التلقائي متوقف':'🔊 الصوت التلقائي يعمل',m?'🔇 Auto voice off':'🔊 Auto voice on');
 }
 $('mute').onclick=()=>setMute(!muted);
 
-/* ---------- Popups (guide, reply, big reply): one open at a time ---------- */
-const POPS=['modal','rModal','big','chat'];
+/* ---------- Microphone permission (asked once, before speech recognition) ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micOK=false;
+async function askMic(){
+ if(micOK||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return true;
+ try{const m=await navigator.mediaDevices.getUserMedia({audio:true});m.getTracks().forEach(t=>t.stop());micOK=true;return true}
+ catch(e){return !(e.name==='NotAllowedError'||e.name==='SecurityError')}
+}
+const MIC_ERR={'not-allowed':['اسمح باستخدام الميكروفون من إعدادات التطبيق','Allow microphone access in the app settings'],'service-not-allowed':['خدمة التعرف على الصوت غير متاحة هنا','Voice recognition service is unavailable'],'audio-capture':['لا يوجد ميكروفون','No microphone found'],network:['التعرف على الصوت يحتاج إلى الإنترنت','Voice input needs internet'],'language-not-supported':['هذه اللغة غير مدعومة في التعرف على الصوت','This language is not supported for voice input']};
+const micErr=c=>MIC_ERR[c]||['تعذّر تشغيل الميكروفون','Could not use the microphone'];
+const NO_SR=['تحويل الصوت إلى نص غير مدعوم هنا، جرّب Chrome','Speech to text is not supported here, try Chrome'];
+
+/* ---------- Screens and popups ---------- */
+const POPS=['modal','rModal','big','chat','about'];
 let lastFocus=null;
 const openId=()=>POPS.find(id=>!$(id).classList.contains('hidden'));
+const onLive=()=>!$('live').classList.contains('hidden');
+function navState(){const id=openId();$('nHome').classList.toggle('on',!id&&!onLive());$('ask').classList.toggle('on',id==='chat');$('guide').classList.toggle('on',id==='modal');$('nCam').classList.toggle('on',!id&&onLive())}
+/* the Android back button closes the current page instead of leaving the app */
+function pushNav(){try{if(!(history.state&&history.state.nq))history.pushState({nq:1},'')}catch(e){}}
 function openPop(id,focusId){
- stopDemo();
- stopListen();
+ stopListen();stopMic(true);if(id!=='chat')stopLive();
  if(!openId())lastFocus=document.activeElement;
  POPS.forEach(p=>$(p).classList.toggle('hidden',p!==id));
- clearTimeout(autoT);$('toast').classList.remove('on');$('live').inert=true;$(focusId).focus();
+ clearTimeout(autoT);$('toast').classList.remove('on');$('live').inert=true;$('home').inert=true;
+ $(focusId).focus({preventScroll:true});navState();syncCam();pushNav();
 }
 function closePop(){
  const id=openId();if(!id)return;
- if(id==='rModal')stopMic(true);
- $(id).classList.add('hidden');$('live').inert=false;
- if(lastFocus&&lastFocus.focus)lastFocus.focus();
- scheduleAsk();
+ stopMic(true);stopLive();
+ $(id).classList.add('hidden');$('live').inert=false;$('home').inert=false;
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+ navState();syncCam();scheduleAsk();
 }
-POPS.forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))closePop()}));
-$('mClose').onclick=$('rX').onclick=$('bigX').onclick=$('cClose').onclick=closePop;
+['rModal','big','about'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))closePop()}));
+$('mClose').onclick=$('rX').onclick=$('bigX').onclick=$('cClose').onclick=$('aX').onclick=closePop;
+$('infoBtn').onclick=()=>openPop('about','aX');
 $('guide').onclick=()=>openPop('modal','mClose');
+$('ask').onclick=()=>openPop('chat','cClose');
+$('nHome').onclick=()=>{closePop();if(onLive())goHome()};
+$('nCam').onclick=()=>{closePop();if(!onLive())goLive()};
+addEventListener('popstate',()=>{if(openId())closePop();else if(onLive())goHome();if(openId()||onLive())pushNav()});
 $('speak').onclick=()=>{
- stopDemo();
- let ar,en;
+ 
  const list=words.length>1?words:cur?[cur]:words;
- if(list.length){ar=list.map(k=>G[k].ar).join('، ');en=list.map(k=>G[k].en).join(', ')}
- else if(lastResult)ar=lastResult;
- else{toast('✋ أظهر إشارة أولاً · Show a sign first');return}
- if(utter(ar,en,true,true))pulseFrame(900);
+ let ok=false;
+ if(list.length)ok=utter(list.map(k=>tr(G[k].w)).join(joiner(outLang)),outLang,true,true);
+ else if(lastResult)ok=utter(lastResult.text,lastResult.lang,true,true);
+ else toast('✋ أظهر إشارة أولاً','✋ Show a sign first');
+ if(ok)pulseFrame(900);
 };
 
 /* ---------- Keyboard: glow on any key, Space = mute ---------- */
-let gTimer;
-let fT;
+let gTimer,fT;
 function pulseFrame(ms=1100){const f=$('frame');f.classList.add('on');clearTimeout(fT);fT=setTimeout(()=>f.classList.remove('on'),ms)}
-function glow(){if(!$('live').classList.contains('hidden')){pulseFrame();return}const g=$('glow');g.classList.add('on');clearTimeout(gTimer);gTimer=setTimeout(()=>g.classList.remove('on'),1100)}
+function glow(){if(onLive()){pulseFrame();return}const g=$('glow');g.classList.add('on');clearTimeout(gTimer);gTimer=setTimeout(()=>g.classList.remove('on'),1100)}
 const isSpace=e=>e.code==='Space'||e.key===' ';
+const typing=e=>/TEXTAREA|SELECT|INPUT/.test(e.target.tagName);
 addEventListener('keydown',e=>{
  glow();
  const id=openId();
- if(id){
-  if(e.key==='Escape'){e.preventDefault();closePop();return}
-  if(e.key==='Tab'){
-   const f=[...$(id).querySelectorAll('button,textarea')],i=f.indexOf(document.activeElement);
-   e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus();return;
-  }
- }
+ if(id&&e.key==='Escape'){e.preventDefault();closePop();return}
  if(e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.id==='cIn'?sendChat():sendReply()}return}
- if(!id&&isSpace(e)){e.preventDefault();if(!e.repeat)setMute(!muted)}
+ if(!id&&!typing(e)&&isSpace(e)){e.preventDefault();if(!e.repeat)setMute(!muted)}
 });
-addEventListener('keyup',e=>{if(!openId()&&isSpace(e))e.preventDefault()});
+addEventListener('keyup',e=>{if(!openId()&&!typing(e)&&isSpace(e))e.preventDefault()});
 
 /* ---------- Sentence builder + Gemini (with offline fallback) ---------- */
-let words=[],autoT,askBusy=false,askId=0,askCtl=null,gemAt=0,lastResult='';
+let words=[],autoT,askBusy=false,askId=0,askCtl=null,gemAt=0,lastResult=null;
 function scrollTalk(){requestAnimationFrame(()=>$('talk').scrollTop=1e9)}
 function showBig(t){$('bigT').textContent=t;openPop('big','bigX')}
-/* one finished turn in the bento card: 'sign' (blue) or 'voice' (violet) */
-function addBubble(type,text,meta){
- const voice=type==='voice',b=document.createElement(voice?'button':'div');b.className='bub '+type;b.dir='auto';
- if(voice){b.type='button';b.title='اضغط للتكبير · Tap to enlarge';b.onclick=()=>showBig(text)}
- const t=document.createElement('span');t.className='t';t.textContent=text;b.append(t);
- if(meta){const m=document.createElement('small');m.textContent=meta;b.append(m)}
- if(!voice){const y=document.createElement('button');y.type='button';y.className='say';y.textContent='🔊 نطق';y.onclick=()=>utter(text,'',true,true);b.append(y)}
+/* one finished turn in the bento card: 'sign' (blue) or 'voice' (violet); meta = [ar,en] */
+function addBubble(type,text,meta,lang=outLang){
+ const voice=type==='voice',b=mk(voice?'button':'div','bub '+type);b.dir='auto';
+ if(voice)b.onclick=()=>showBig(text);
+ const t=mk('span','t');t.textContent=text;b.append(t);
+ if(meta)b.append(mk('small','',meta[0],meta[1]));
+ if(!voice){const y=mk('button','say','🔊 نطق','🔊 Speak');y.onclick=()=>utter(text,lang,true,true);b.append(y)}
  $('feed').append(b);while($('feed').children.length>30)$('feed').firstChild.remove();scrollTalk();
 }
-function renderSent(){scrollTalk();$('sentW').innerHTML=words.length?words.slice(-6).map(k=>`<span class="w">${G[k].e} ${G[k].ar}</span>`).join(''):'<span class="ph">جملتك تظهر هنا · Your sentence appears here</span>'}
-function showGem(ref,rep,tag){$('gem').classList.remove('hidden');$('gemRef').textContent=ref;$('gemRep').textContent=rep||'';$('gemTag').textContent=tag;gemAt=Date.now()}
+function renderSent(){
+ const box=$('sentW');box.textContent='';
+ if(!words.length)box.append(mk('span','ph','جملتك تظهر هنا','Your sentence appears here'));
+ else words.slice(-6).forEach(k=>{const c=mk('span','w');c.textContent=G[k].e+' '+tr(G[k].w);box.append(c)});
+ scrollTalk();
+}
 function scheduleAsk(){clearTimeout(autoT);if(words.length>=2&&!openId())autoT=setTimeout(()=>askGemini(false),3000)}
 function resetSentence(){
  clearTimeout(autoT);askId++;if(askCtl)askCtl.abort();askBusy=false;
- words=[];lastResult='';renderSent();$('gem').classList.add('hidden');hush();
+ words=[];lastResult=null;renderSent();$('gem').classList.add('hidden');hush();
 }
 function addWord(k){
  if(words[words.length-1]===k)return;
- flushHeard();
- words.push(k);
- if(!askBusy&&Date.now()-gemAt>8000)$('gem').classList.add('hidden');
- renderSent();scheduleAsk();
+ flushHeard();words.push(k);renderSent();scheduleAsk();
 }
-const LOCAL_REPLY={
- help:'أنا معك، سأساعدك الآن ولا تقلق.',water:'حاضر، سأحضر لك الماء.',food:'حاضر، لنحضر لك شيئاً تأكله.',wait:'خذ وقتك، أنا بانتظارك بكل سرور.',
- thanks:'العفو، يسعدني دائماً أن أكون في خدمتك.',love:'ما أجمل هذا الشعور، ونحن نحبك أيضاً.',hello:'أهلاً بك! سعيد جداً برؤيتك.',yes:'رائع، اتفقنا إذن.',no:'حسناً، أحترم رأيك.'};
-function localAI(w){
- const pr=Object.keys(LOCAL_REPLY).find(k=>w.includes(k));
- return {refined:w.map(k=>G[k].say).join('، ')+'.',reply:LOCAL_REPLY[pr]};
+const REPLY={
+ help:['أنا معك، سأساعدك الآن ولا تقلق.',"I'm with you, I'll help you right now."],water:['حاضر، سأحضر لك الماء.',"Sure, I'll get you some water."],food:['حاضر، لنحضر لك شيئاً تأكله.',"Sure, let's get you something to eat."],wait:['خذ وقتك، أنا بانتظارك بكل سرور.',"Take your time, I'm happy to wait."],
+ thanks:['العفو، يسعدني دائماً أن أكون في خدمتك.',"You're welcome, always happy to help."],love:['ما أجمل هذا الشعور، ونحن نحبك أيضاً.','What a lovely feeling, we love you too.'],hello:['أهلاً بك! سعيد جداً برؤيتك.','Welcome! Great to see you.'],yes:['رائع، اتفقنا إذن.',"Great, we're agreed."],no:['حسناً، أحترم رأيك.','Alright, I respect that.']};
+/* offline translation of a signed sentence; a canned reply exists in Arabic and English only */
+function localAI(w,lang){
+ const k=Object.keys(REPLY).find(x=>w.includes(x));
+ return {refined:w.map(x=>tr(G[x].s,lang)).join(joiner(lang))+stopper(lang),reply:lang==='ar'?REPLY[k][0]:lang==='en'?REPLY[k][1]:''};
 }
 /* returns parsed JSON from our server, or throws (offline, error, timeout) */
 async function api(body,ctl){
- if(!navigator.onLine)throw 0;
+ if(!isOnline())throw 0; /* offline mode never contacts the server */
  const tm=setTimeout(()=>ctl.abort(),14000);
  try{
   const r=await fetch('/api/gemini',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
@@ -637,140 +827,192 @@ async function api(body,ctl){
 }
 async function askGemini(manual){
  clearTimeout(autoT);
- if(askBusy){if(manual)toast('⏳ جارٍ التفكير… · Still thinking…');return}
- const used=words.length?words.slice():cur?[cur]:[];
- if(!used.length){toast('✋ ابنِ جملة أولاً · Sign a sentence first');return}
+ if(askBusy)return;
+ const used=words.slice();if(!used.length)return;
  askBusy=true;
- const id=++askId,taken=words.length,raw=used.map(k=>G[k].ar).join(' ');
- showGem('…','','جارٍ التفكير… · Thinking…');scrollTalk();
- let out,tag='ذكاء Gemini · Gemini AI';
+ const id=++askId,lang=outLang,raw=used.map(k=>G[k].w[0]).join(' ');
+ $('gem').classList.remove('hidden');scrollTalk();
+ let out,tag=['ذكاء Gemini','Gemini AI'];
  try{
   askCtl=new AbortController();
-  const j=await api({text:raw},askCtl);if(!j.refined||!j.reply)throw 0;out=j;
- }catch(e){out=localAI(used);tag='الوضع المحلي · Offline mode'}
+  const j=await api({text:raw,lang},askCtl);if(!j.refined||!j.reply)throw 0;out=j;
+ }catch(e){out=localAI(used,lang);tag=['الوضع المحلي','Offline mode']}
  if(id!==askId)return; /* cleared or exited while waiting */
  askBusy=false;askCtl=null;
- words=words.slice(taken);renderSent();
- lastResult=out.refined+' '+out.reply;
- $('gem').classList.add('hidden');addBubble('sign',out.refined,out.reply+' · '+tag);pulseFrame(1500);
- if(!recOn&&!hearing)utter(lastResult,'',manual,true);
+ words=words.slice(used.length);renderSent();
+ const full=out.refined+(out.reply?' '+out.reply:'');
+ lastResult={text:full,lang};
+ $('gem').classList.add('hidden');
+ const pre=out.reply?out.reply+' · ':'';
+ addBubble('sign',out.refined,[pre+tag[0],pre+tag[1]],lang);pulseFrame(1500);
+ if(!recOn&&!hearing&&!openId())utter(full,lang,manual,true);
  scheduleAsk();
 }
-$('ask').onclick=()=>openPop('chat','cIn');
-$('sentX').onclick=()=>{stopDemo();stopListen();clearTalk();resetSentence();resetSigns();lastSpoken=null;toast('🧹 تم المسح · Cleared')};
-renderSent();
+$('sentX').onclick=()=>{stopListen();clearTalk();resetSentence();resetSigns();lastSpoken=null;toast('🧹 تم المسح','🧹 Cleared')};
 
-/* ---------- Theme ---------- */
-function setTheme(t){document.body.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='light'?'#e6e6ea':'#000000';try{localStorage.setItem('nutq-theme',t)}catch(e){}}
-try{const t=localStorage.getItem('nutq-theme');if(t==='light'||t==='dark')setTheme(t)}catch(e){}
-$('theme').onclick=$('theme2').onclick=()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark');
-
-/* ---------- Gemini chat sheet (online + offline fallback) ---------- */
-function addMsg(cls,text,refined,note){
- const m=document.createElement('div');m.className='m '+cls;m.dir='auto';
- if(refined){const r=document.createElement('div');r.className='mr';r.textContent='✦ '+refined;m.appendChild(r)}
- const t=document.createElement('div');t.textContent=text;m.appendChild(t);
- if(note){const n=document.createElement('div');n.className='mn';n.textContent=note;m.appendChild(n)}
- if(refined){const b=document.createElement('button');b.type='button';b.className='msp';b.textContent='🔊 نطق · Speak';b.onclick=()=>utter(refined+' '+text,'',true,true);m.appendChild(b)}
- $('chatLog').appendChild(m);$('chatLog').scrollTop=1e9;return m;
-}
-/* Offline assistant: answers common questions from what the app really does */
+/* ---------- Offline assistant (Arabic and English) ---------- */
 const norm=t=>t.toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-const signList=()=>Object.values(G).map(v=>`${v.e} ${v.ar}: ${v.h}`).join('\n');
-const SIGN_WORDS={hello:/مرحب|اهلا|hello/,thanks:/شكر|thank/,yes:/نعم|موافق|\byes\b/,no:/(^|\s)["«(]?لا["»)؟?]?(\s|$)|الرفض|\bno\b/,help:/مساعد|help/,water:/(^|\s|«|")(ال)?(ماء|مياه|ميه)(ا)?([\s»"؟?.!،]|$)|water/,food:/طعام|اكل|food/,love:/احبك|(^|\s|«)(ال)?حب([\s»؟?.!]|$)|love/,wait:/لحظه|انتظ|wait/};
+const signList=i=>Object.values(G).map(v=>`${v.e} ${v.w[i]}: ${v.h[i]}`).join('\n');
+const SIGN_WORDS={hello:/مرحب|اهلا|hello/,thanks:/شكر|thank/,yes:/نعم|موافق|\byes\b/,no:/(^|\s)["«(]?لا["»)؟?]?(\s|$)|الرفض|\bno\b/,help:/مساعد|help/,water:/(^|\s|«|")(ال)?(ماء|مياه|ميه)(ا)?([\s»"؟?.!،]|$)|water/,food:/طعام|اكل|food/,love:/احبك|(^|\s|«)(ال)?حب([\s»؟?.!]|$)|love/,wait:/لحظه|انتظ|wait|moment/};
+/* [pattern, Arabic answer, English answer] */
 const INTENTS=[
- [/ميكروفون|المايك|استماع|صوتي الي نص|تحويل (الصوت|الكلام)|الاصم.*(يقرا|يفهم)|speech|\bmic/,()=>'للتواصل ثنائي الاتجاه: اضغط «تحدّث» في الشريط السفلي واسمح بالميكروفون، ثم يتحدث الشخص السامع فيظهر كلامه بخط كبير. يعمل غالباً في Chrome وEdge وSafari، وقد يحتاج إلى الإنترنت.'],
- [/كيف.*(استخدم|استعمل|اشغل|ابدا|يعمل)|طريقه (الاستخدام|العمل)|شرح (الموقع|التطبيق)|how.*(use|work)/,()=>'طريقة الاستخدام:\n1. اضغط «بدء الكاميرا» واسمح بالوصول إليها.\n2. أظهر يداً واحدة داخل الإطار وثبّت الإشارة نصف ثانية.\n3. تُضاف الكلمة إلى جملتك. اضغط «نُطق» لسماعها.\n4. اضغط «تحدّث» ليتحدث الطرف الآخر ويظهر كلامه بخط كبير.\n5. اضغط «مسح» لبدء جملة جديدة.'],
- [/(ما|ماهي|ايه|اي|كم|قائمه|اعرض|which|what|list).*(اشارات|الاشاره|signs)|الاشارات (المدعومه|المتاحه)|supported/,()=>'الإشارات المدعومة حالياً:\n'+signList()+'\n\nهي أشكال مبسطة خاصة بالتطبيق، وليست الإشارات الرسمية للغة الإشارة.'],
- [/الكاميرا|camera/,()=>'إذا لم تعمل الكاميرا: اسمح بالإذن من أيقونة القفل في شريط العنوان، وأغلق أي تطبيق آخر يستخدمها، وافتح الموقع عبر HTTPS، ثم اضغط «إعادة المحاولة».'],
- [/لا يتعرف|مش بيتعرف|دقه|لا يقرا|تحسين التعرف|accuracy/,()=>'لتحسين التعرف:\n• إضاءة أمامية جيدة وخلفية بسيطة.\n• يد واحدة كاملة داخل الإطار على بعد ذراع تقريباً.\n• ثبّت الإشارة حتى يمتلئ الشريط الأخضر.\n• اجعل الكف مواجهاً للكاميرا.'],
- [/لا (يوجد |اسمع )?صوت|الصوت|كتم|النطق|sound|mute/,()=>'تأكد من مستوى صوت الجهاز، ومن أن الصوت التلقائي مفعّل من زر السماعة بالأعلى (أو مسطرة المسافات). زر «نُطق» ينطق الجملة حتى مع الكتم. وبعض الأجهزة تحتاج إلى تثبيت صوت عربي.'],
- [/خصوصيه|امان|الفيديو|privacy/,()=>'الفيديو يُعالج على جهازك ولا يُرسل. النصوص التي ترسلها إلى Gemini تمر عبر خادم الموقع، والميكروفون يستخدم خدمة التعرف على الصوت في متصفحك.'],
- [/من (طور|صنع|برمج|عمل)|المطور|developer|who (made|built)/,()=>'طوّر نُطق AI المبرمج إسماعيل محمد.'],
- [/ما (هو|هي) (نطق|التطبيق|الموقع)|ما فائده|what is/,()=>'نُطق AI يساعد على التواصل: يحوّل إشارات اليد إلى نص وصوت، ويحوّل كلام الشخص السامع إلى نص كبير يقرؤه الأصم.'],
- [/لغه الاشاره|sign language/,()=>'لغة الإشارة لغة كاملة لها قواعدها، وتعتمد على حركة اليدين وتعابير الوجه، وتختلف من بلد إلى آخر (ومنها لغة الإشارة المصرية). هذا التطبيق يتعرف على أشكال يد ثابتة ومبسطة فقط.']
+ [/ميكروفون|المايك|استماع|صوتي الي نص|تحويل (الصوت|الكلام)|الاصم.*(يقرا|يفهم)|speech|\bmic/,
+  ()=>'للتواصل ثنائي الاتجاه: اضغط «تحدّث» أسفل بطاقة المحادثة واسمح بالميكروفون، فيظهر كلام الشخص السامع بخط كبير. وللمحادثة الصوتية معي اضغط الزر الكبير في صفحة Gemini.',
+  ()=>'Two-way chat: tap “Listen” under the conversation card and allow the microphone; speech appears as large text. To talk with me, tap the big button on the Gemini page.'],
+ [/كيف.*(استخدم|استعمل|اشغل|ابدا|يعمل)|طريقه (الاستخدام|العمل)|شرح (الموقع|التطبيق)|how.*(use|work)/,
+  ()=>'طريقة الاستخدام:\n1. اضغط «الكاميرا» واسمح بالوصول إليها.\n2. أظهر يداً واحدة داخل الإطار وثبّت الإشارة نصف ثانية.\n3. تُضاف الكلمة إلى جملتك. اضغط «نُطق» لسماعها.\n4. اضغط «تحدّث» ليتحدث الطرف الآخر.\n5. اختر لغة الترجمة من القائمة.',
+  ()=>'How to use:\n1. Tap “Camera” and allow access.\n2. Show one hand in the frame and hold the sign for half a second.\n3. The word joins your sentence. Tap “Speak” to hear it.\n4. Tap “Listen” so the other person can talk.\n5. Pick the translation language from the list.'],
+ [/(ما|ماهي|ايه|اي|كم|قائمه|اعرض|which|what|list).*(اشارات|الاشاره|signs)|الاشارات (المدعومه|المتاحه)|supported/,
+  ()=>'الإشارات المدعومة حالياً:\n'+signList(0)+'\n\nهي أشكال مبسطة خاصة بالتطبيق، وليست الإشارات الرسمية للغة الإشارة.',
+  ()=>'Supported signs:\n'+signList(1)+'\n\nThese are simplified shapes made for this app, not official sign language signs.'],
+ [/الكاميرا|camera/,()=>'إذا لم تعمل الكاميرا: اسمح بإذن الكاميرا من إعدادات التطبيق أو المتصفح، وأغلق أي تطبيق آخر يستخدمها، ثم اضغط «إعادة المحاولة».',()=>"If the camera fails: allow camera permission in the app or browser settings, close other apps using it, then tap “Retry”."],
+ [/لا يتعرف|مش بيتعرف|دقه|لا يقرا|تحسين التعرف|accuracy/,()=>'لتحسين التعرف:\n• إضاءة أمامية جيدة وخلفية بسيطة.\n• يد واحدة كاملة على بعد ذراع.\n• ثبّت الإشارة حتى يمتلئ الشريط الأخضر.',()=>'For better recognition:\n• Good front light and a plain background.\n• One whole hand at arm’s length.\n• Hold until the green bar fills.'],
+ [/لا (يوجد |اسمع )?صوت|الصوت|كتم|النطق|sound|mute|voice/,()=>'تأكد من صوت الجهاز ومن تفعيل الصوت التلقائي من زر السماعة. وبعض الأجهزة تحتاج إلى تثبيت صوت اللغة من إعدادات تحويل النص إلى كلام.',()=>'Check the device volume and that auto voice is on (speaker button). Some devices need the language voice installed in text-to-speech settings.'],
+ [/خصوصيه|امان|الفيديو|privacy/,()=>'الفيديو يُعالج على جهازك ولا يُرسل. نصوص Gemini تمر عبر خادم التطبيق، والميكروفون يستخدم خدمة التعرف على الصوت في جهازك.',()=>'Video stays on your device. Gemini text goes through the app server, and the microphone uses your device’s speech service.'],
+ [/من (طور|صنع|برمج|عمل)|المطور|developer|who (made|built)/,()=>'طوّر نُطق AI المبرمج إسماعيل محمد.',()=>'Nutq AI was developed by Ismail Mohamed.'],
+ [/ما (هو|هي) (نطق|التطبيق|الموقع)|ما فائده|what is (nutq|this)/,()=>'نُطق AI يساعد على التواصل: يحوّل إشارات اليد إلى نص وصوت، وكلام الشخص السامع إلى نص كبير.',()=>'Nutq AI helps people communicate: hand signs become text and voice, and speech becomes large text.'],
+ [/لغه الاشاره|sign language/,()=>'لغة الإشارة لغة كاملة لها قواعدها، وتختلف من بلد إلى آخر (ومنها المصرية). هذا التطبيق يتعرف على أشكال يد ثابتة ومبسطة فقط.',()=>'Sign languages are full languages with their own grammar and differ by country. This app only recognises simplified static hand shapes.']
 ];
 function localChat(text){
  const t=norm(text);
+ const lang=/[؀-ۿ]/.test(text)?'ar':/[a-z]/i.test(text)?'en':ui,i=lang==='ar'?0:1,say=text=>({text,lang});
  const asking=/[?؟]|(^|\s)(كيف|ازاي|ما|ماذا|ايه|هل|لماذا|ليه|اين|متي|كم)(\s|$)|من (هو|هي|طور|صنع)|\b(how|what|why)\b/.test(t);
  const named=Object.keys(SIGN_WORDS).find(k=>SIGN_WORDS[k].test(t));
- if(named&&/اشاره|اشير|how to sign|sign for/.test(t)&&!/لغه الاشاره/.test(t)){const v=G[named];return `إشارة «${v.ar}» في هذا التطبيق ${v.e}: ${v.h}. ثبّتها نصف ثانية أمام الكاميرا.`}
- const hit=INTENTS.find(x=>x[0].test(t));if(hit)return hit[1]();
- if(/^(السلام عليكم|سلام|مرحبا|اهلا|هاي|hi|hello)/.test(t))return 'أهلاً بك! اسألني مثلاً: «ما هي الإشارات المدعومة؟» أو «كيف أستخدم الموقع؟».';
- if(/^(شكرا|متشكر|thank)/.test(t))return LOCAL_REPLY.thanks;
- if(!asking&&named)return LOCAL_REPLY[named];
- const menu='• ما هي الإشارات المدعومة؟\n• كيف أستخدم الموقع؟\n• كيف أعمل إشارة «ماء»؟\n• كيف أستخدم الميكروفون؟';
- return (asking?'لا أستطيع الإجابة عن هذا السؤال في الوضع المحلي. جرّب بعد عودة الاتصال، أو اسألني:\n':'رسالتك: «'+text+'»\nيمكنك نطقها بالزر أدناه. وفي الوضع المحلي أجيب عن:\n')+menu;
+ if(named&&/اشاره|اشير|how to sign|sign for/.test(t)&&!/لغه الاشاره/.test(t)){const v=G[named];return say(i?`In this app “${v.w[1]}” is ${v.e}: ${v.h[1]}. Hold it for half a second.`:`إشارة «${v.w[0]}» في هذا التطبيق ${v.e}: ${v.h[0]}. ثبّتها نصف ثانية.`)}
+ const hit=INTENTS.find(x=>x[0].test(t));if(hit)return say(hit[1+i]());
+ if(/^(السلام عليكم|سلام|مرحبا|اهلا|هاي|hi\b|hello)/.test(t))return say(i?'Hello! Try asking: “Which signs are supported?” or “How do I use the app?”':'أهلاً بك! اسألني مثلاً: «ما هي الإشارات المدعومة؟» أو «كيف أستخدم الموقع؟».');
+ if(/^(شكرا|متشكر|thank)/.test(t))return say(REPLY.thanks[i]);
+ if(!asking&&named)return say(REPLY[named][i]);
+ return say(i?'I can’t answer that offline. Try again when connected, or ask:\n• Which signs are supported?\n• How do I use the app?\n• How do I use the microphone?':'لا أستطيع الإجابة عن هذا في الوضع المحلي. جرّب بعد عودة الاتصال، أو اسألني:\n• ما هي الإشارات المدعومة؟\n• كيف أستخدم الموقع؟\n• كيف أستخدم الميكروفون؟');
 }
-let chatBusy=false,chatHist=[];
-function addSpeak(m,text){const b=document.createElement('button');b.type='button';b.className='msp';b.textContent='🔊 نطق · Speak';b.onclick=()=>utter(text,'',true,true);m.appendChild(b)}
-/* refine=true polishes a signed sentence; otherwise it is a normal conversation */
-async function sendChat(txt,refine){
+
+/* ---------- Gemini chat ---------- */
+function addMsg(cls,text,refined,note){
+ const m=mk('div','m '+cls);m.dir='auto';
+ if(refined){const r=mk('div','mr');r.textContent='✦ '+refined;m.append(r)}
+ const t=mk('div');t.textContent=text;m.append(t);
+ if(note)m.append(mk('div','mn',note[0],note[1]));
+ $('chatLog').append(m);$('chatLog').scrollTop=1e9;return m;
+}
+function addSpeak(m,text,lang){const b=mk('button','msp','🔊 نطق','🔊 Speak');b.onclick=()=>{stopLive();utter(text,lang,true,true)};m.append(b);$('chatLog').scrollTop=1e9}
+let chatBusy=false,chatHist=[],chatCtl=null;
+/* refine = list of signs to polish; voice = spoken turn from the live button */
+async function sendChat(txt,refine,voice){
  const t=(typeof txt==='string'?txt:$('cIn').value).trim();
  if(!t||chatBusy)return;
  if(typeof txt!=='string')$('cIn').value='';
+ if(!voice)stopLive();
  addMsg('u',t);chatBusy=true;
  const th=addMsg('a','…');th.classList.add('dim');
- let reply,refined='',note='';
+ const want=outLang;
+ let reply,refined='',note,lang=want;
  try{
-  const j=await api(refine?{text:t}:{mode:'chat',text:t,history:chatHist.slice(-8)},new AbortController());
+  const body=refine?{text:t,lang:want}:{mode:'chat',text:t,lang:want,voice:!!voice,history:chatHist.slice(-8)};
+  chatCtl=new AbortController();
+  const j=await api(body,chatCtl);
   if(!j.reply||(refine&&!j.refined))throw 0;
   reply=j.reply;refined=refine?j.refined:'';
  }catch(e){
-  if(refine){const l=refine.map(k=>G[k].say).join('، ')+'.';refined=l;reply=localAI(refine).reply}
-  else reply=localChat(t);
-  note=e===429?'طلبات كثيرة، انتظر دقيقة · الوضع المحلي':'الوضع المحلي · Offline mode';
+  if(refine){const l=localAI(refine,want);refined=l.refined;reply=l.reply}
+  else{const l=localChat(t);reply=l.text;lang=l.lang}
+  note=e===429?['طلبات كثيرة، انتظر دقيقة','Too many requests, wait a minute']:['الوضع المحلي','Offline mode'];
  }
  th.remove();
- const m=addMsg('a',reply,refined,note);
- const full=refined?refined+' '+reply:reply;
- if(!refined)addSpeak(m,reply);
+ const full=refined?refined+(reply?' '+reply:''):reply;
+ const m=addMsg('a',reply,refined,note);addSpeak(m,full,lang);
  chatHist.push({role:'user',text:t},{role:'model',text:full});chatHist=chatHist.slice(-8);
- lastResult=full;chatBusy=false;$('chatLog').scrollTop=1e9;
- utter(full,'',false,true);
+ lastResult={text:full,lang};chatBusy=false;
+ /* speak only if the user is still on this page */
+ if(openId()==='chat')utter(full,lang,!!voice,true);
 }
 $('cGo').onclick=()=>sendChat();
 $('cRef').onclick=()=>{
  const l=words.length?words.slice():cur?[cur]:[];
- if(!l.length){toast('✋ ابنِ جملة أولاً · Sign a sentence first');return}
- sendChat(l.map(k=>G[k].ar).join(' '),l);
+ if(!l.length){toast('✋ ابنِ جملة بالإشارة أولاً','✋ Sign a sentence first');return}
+ sendChat(l.map(k=>tr(G[k].w)).join(' '),l);
 };
-document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>sendChat(b.dataset.q));
-addMsg('a','أنا مساعد نُطق. اسألني عن الإشارات أو طريقة الاستخدام، أو اكتب أي رسالة. ولتحسين جملة الإشارات الحالية اضغط «حسّن جملتي».');
+document.querySelectorAll('[data-qar]').forEach(b=>b.onclick=()=>sendChat(T(b.dataset.qar,b.dataset.qen)));
+addMsg('a','').firstChild.dataset.ar='أنا Gemini داخل نُطق. اضغط الزر الكبير وتحدّث معي، أو اكتب سؤالك عن الإشارات.';
+$('chatLog').firstChild.firstChild.dataset.en="I'm Gemini inside Nutq. Tap the big button and talk to me, or type a question about signs.";
 
-/* ---------- Two-way quick reply ---------- */
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+/* ---------- Gemini Live: talk, get a written and spoken answer, then listen again ---------- */
+let lv=null,lvSeq=0;
+function lvUI(state,ar,en){
+ $('glive').className='glive '+state;$('lvBtn').setAttribute('aria-pressed',!!state);
+ setT($('lvState'),ar||(isOnline()?'اضغط وتحدّث مع Gemini':'المحادثة الصوتية تحتاج الوضع المتصل'),en||(isOnline()?'Tap and talk to Gemini':'Live voice needs online mode'));
+}
+function stopLive(ar,en){
+ const s=lv;lv=null;
+ if(s){clearTimeout(s.t);if(s.r)try{s.r.abort()}catch(e){}hush()}
+ if(s||ar){$('lvText').textContent='';lvUI('',ar,en)}
+}
+async function startLive(){
+ if(!isOnline())return lvUI('',...OFF_VOICE);
+ if(!SR)return lvUI('',...NO_SR);
+ stopListen();stopMic(true);hush();
+ const s=lv={id:++lvSeq,r:null,t:0,since:Date.now(),state:'listen'};
+ lvUI('listen','جارٍ تشغيل الميكروفون…','Starting the microphone…');
+ const ok=await askMic();
+ if(lv!==s)return;
+ if(!ok)return stopLive(...micErr('not-allowed'));
+ liveListen(s);
+}
+function liveListen(s){
+ if(lv!==s)return;
+ if(chatBusy){s.t=setTimeout(()=>liveListen(s),400);return}
+ const r=new SR();let fin='';
+ r.lang=LANGS[outLang][0];r.interimResults=true;r.continuous=false;
+ s.state='listen';lvUI('listen','أستمع إليك… تحدّث','Listening… speak now');$('lvText').textContent='';
+ r.onspeechstart=r.onsoundstart=()=>energy=.8;
+ r.onresult=e=>{if(s.r!==r)return;let tmp='';fin='';for(const x of e.results){if(x.isFinal)fin+=x[0].transcript;else tmp+=x[0].transcript}$('lvText').textContent=(fin+' '+tmp).trim();energy=1;s.since=Date.now()};
+ r.onerror=e=>{if(s.r!==r||e.error==='aborted'||e.error==='no-speech')return;stopLive(...micErr(e.error))};
+ r.onend=async()=>{
+  if(lv!==s||s.r!==r)return;s.r=null;
+  const said=fin.trim()||$('lvText').textContent.trim();
+  if(!said){if(Date.now()-s.since>30000)return stopLive('توقفت المحادثة بعد صمت، اضغط للمتابعة','Paused after silence, tap to resume');s.t=setTimeout(()=>liveListen(s),300);return}
+  s.state='think';lvUI('think','Gemini يفكر…','Gemini is thinking…');
+  await sendChat(said,null,true);
+  if(lv!==s)return;
+  s.state='speak';lvUI('speak','Gemini يتحدث… اضغط للمقاطعة','Gemini is speaking… tap to interrupt');
+  const next=()=>{if(lv!==s)return;if(talkU){s.t=setTimeout(next,250);return}s.since=Date.now();s.t=setTimeout(()=>liveListen(s),400)};
+  s.t=setTimeout(next,300);
+ };
+ try{s.r=r;r.start()}catch(e){stopLive(...micErr())}
+}
+$('lvBtn').onclick=()=>{if(!lv)startLive();else if(lv.state==='speak')hush();else stopLive()};
+
+/* ---------- Quick reply (typed or dictated, shown very large) ---------- */
 let rec=null;
-function micUI(on){recOn=on;$('rMic').classList.toggle('rec',on);$('rMic').setAttribute('aria-pressed',on);$('rMicT').textContent=on?'إيقاف / Stop':'تحدّث / Speak'}
-const micMsg=t=>$('rStat').textContent=t;
+function micUI(on){recOn=on;$('rMic').classList.toggle('rec',on);$('rMic').setAttribute('aria-pressed',on);setT($('rMicT'),on?'إيقاف':'تحدّث',on?'Stop':'Speak')}
+const micMsg=(ar='',en='')=>setT($('rStat'),ar,en);
 /* discard=true drops any pending result; otherwise the last words still arrive */
 function stopMic(discard){
  const r=rec;micUI(false);if(!r)return;
- if(discard){rec=null;try{r.abort()}catch(e){}}else{try{r.stop()}catch(e){}}
+ if(discard){rec=null;try{r.abort&&r.abort()}catch(e){}}else{try{r.stop()}catch(e){}}
 }
-function toggleMic(){
- if(!SR){micMsg('🎙️ المتصفح لا يدعم الإدخال الصوتي، اكتب الرد · Voice input not supported here');return}
- if(recOn){stopMic(false);micMsg('');return}
- stopMic(true);hush();
+async function toggleMic(){
+ if(!isOnline())return micMsg(...OFF_VOICE);
+ if(!SR)return micMsg(...NO_SR);
+ if(recOn){stopMic(false);micMsg();return}
+ stopMic(true);hush();micUI(true);
+ const ok=await askMic();
+ if(!recOn||openId()!=='rModal')return micUI(false);
+ if(!ok){micUI(false);return micMsg(...micErr('not-allowed'))}
  const r=new SR(),base=$('rIn').value.trim();
- r.lang='ar-EG';r.interimResults=true;r.continuous=false;
+ r.lang=LANGS[outLang][0];r.interimResults=true;r.continuous=false;
  let failed=false;
  r.onresult=e=>{if(rec!==r)return;let t='';for(const x of e.results)t+=x[0].transcript;$('rIn').value=(base?base+' ':'')+t};
- r.onerror=e=>{
-  if(rec!==r||e.error==='aborted')return;failed=true;
-  micMsg({'not-allowed':'🎙️ اسمح باستخدام الميكروفون من إعدادات المتصفح · Microphone blocked','service-not-allowed':'🎙️ خدمة الصوت غير متاحة · Voice service unavailable','no-speech':'🎙️ لم أسمع شيئاً، حاول مرة أخرى · No speech heard','audio-capture':'🎙️ لا يوجد ميكروفون · No microphone found',network:'🎙️ الإدخال الصوتي يحتاج إلى الإنترنت · Voice input needs internet'}[e.error]||'🎙️ تعذّر الاستماع · Mic error: '+e.error);
- };
- r.onend=()=>{if(rec!==r)return;rec=null;micUI(false);if(!failed)micMsg($('rIn').value.trim()?'اضغط «عرض الرد» · Tap Show Reply':'')};
- try{rec=r;r.start();micUI(true);micMsg('🔴 جارٍ الاستماع… · Listening…')}catch(e){rec=null;micUI(false);micMsg('🎙️ تعذّر تشغيل الميكروفون · Could not start the mic')}
+ r.onerror=e=>{if(rec!==r||e.error==='aborted')return;failed=true;micMsg(...(e.error==='no-speech'?['لم أسمع شيئاً، حاول مرة أخرى','No speech heard, try again']:micErr(e.error)))};
+ r.onend=()=>{if(rec!==r)return;rec=null;micUI(false);if(!failed&&$('rIn').value.trim())micMsg('اضغط «عرض الرد»','Tap “Show reply”');else if(!failed)micMsg()};
+ try{rec=r;r.start();micMsg('🔴 جارٍ الاستماع…','🔴 Listening…')}catch(e){rec=null;micUI(false);micMsg(...micErr())}
 }
 function sendReply(){
  const t=$('rIn').value.trim();
- if(!t){micMsg('✏️ اكتب الرد أو تحدّث أولاً · Type or speak a reply first');$('rIn').focus();return}
- stopMic(true);addBubble('voice',t);$('bigT').textContent=t;$('rIn').value='';
- openPop('big','bigX');
- const el=$('bigT');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');pulseFrame(1300);
+ if(!t){micMsg('✏️ اكتب الرد أو تحدّث أولاً','✏️ Type or speak a reply first');$('rIn').focus();return}
+ stopMic(true);addBubble('voice',t);$('rIn').value='';showBig(t);
+ const el=$('bigT');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
 }
-$('reply').onclick=()=>{micMsg('');openPop('rModal','rIn')};
+$('reply').onclick=()=>{micMsg();openPop('rModal','rIn')};
 $('rGo').onclick=sendReply;$('rMic').onclick=toggleMic;
 
 /* ---------- Two-way: live speech-to-text for the hearing person ---------- */
@@ -778,9 +1020,9 @@ let ear=null,earT,heardText='',earSince=0;
 function drawHeard(tmp=''){
  const el=$('hText');el.textContent='';
  const empty=!heardText&&!tmp;el.classList.toggle('ph2',empty);
- if(empty){el.textContent=hearing?'تحدّث الآن… سيظهر كلامك هنا':'اضغط زر «تحدّث» ثم تحدّث';return}
+ if(empty){el.append(hearing?mk('span','','تحدّث الآن… سيظهر كلامك هنا','Speak now… your words appear here'):mk('span','','اضغط «تحدّث» ثم تكلّم','Tap “Listen”, then talk'));return}
  el.append(heardText);
- if(tmp){const s=document.createElement('span');s.className='tmp';s.textContent=(heardText?' ':'')+tmp;el.append(s)}
+ if(tmp){const s=mk('span','tmp');s.textContent=(heardText?' ':'')+tmp;el.append(s)}
  scrollTalk();
 }
 function flushHeard(){const t=heardText.trim();if(!t)return;heardText='';addBubble('voice',t);drawHeard()}
@@ -788,7 +1030,7 @@ function clearTalk(){heardText='';$('feed').textContent='';$('heard').classList.
 function earUI(msg){
  $('listen').classList.toggle('on',hearing);$('listen').setAttribute('aria-pressed',hearing);
  $('heard').classList.toggle('live',hearing);
- $('hStat').textContent=msg||(hearing?'يستمع الآن · Listening':'الاستماع متوقف · Paused');
+ setT($('hStat'),...(msg||(hearing?['يستمع الآن','Listening']:['الاستماع متوقف','Paused'])));
 }
 function stopListen(msg){
  clearTimeout(earT);const r=ear;ear=null;
@@ -800,59 +1042,57 @@ function stopListen(msg){
 function earSession(){
  if(!hearing)return;
  const r=new SR();let part='';
- r.lang='ar-EG';r.interimResults=true;r.continuous=false;
+ r.lang=LANGS[outLang][0];r.interimResults=true;r.continuous=false;
  const commit=()=>{if(part){heardText=(heardText+' '+part).trim().slice(-600);part=''}};
  r.onresult=e=>{
   if(ear!==r)return;let fin='',tmp='';
   for(const x of e.results){if(x.isFinal)fin+=x[0].transcript;else tmp+=x[0].transcript}
   part=fin.trim();earSince=Date.now();energy=1;drawHeard((part+' '+tmp).trim());
  };
- r.onerror=e=>{
-  if(ear!==r||e.error==='aborted'||e.error==='no-speech')return;
-  stopListen({'not-allowed':'اسمح باستخدام الميكروفون من إعدادات المتصفح','service-not-allowed':'خدمة الصوت غير متاحة في هذا المتصفح','audio-capture':'لا يوجد ميكروفون',network:'التعرف على الصوت يحتاج إلى الإنترنت'}[e.error]||'تعذّر الاستماع: '+e.error);
- };
+ r.onerror=e=>{if(ear!==r||e.error==='aborted'||e.error==='no-speech')return;stopListen(micErr(e.error))};
  r.onend=()=>{
   if(ear!==r)return;ear=null;commit();drawHeard();
-  if(Date.now()-earSince>60000)return stopListen('توقف الاستماع بعد دقيقة صمت');
+  if(Date.now()-earSince>60000)return stopListen(['توقف الاستماع بعد دقيقة صمت','Stopped after a minute of silence']);
   earT=setTimeout(earSession,250);
  };
- try{ear=r;r.start()}catch(e){stopListen('تعذّر تشغيل الميكروفون')}
+ try{ear=r;r.start()}catch(e){stopListen(micErr())}
 }
-function startListen(){
- stopDemo();
+let listenSeq=0;
+async function startListen(){
+ 
  $('heard').classList.remove('hidden');scrollTalk();
- if(!SR){earUI('المتصفح لا يدعم تحويل الصوت إلى نص · جرّب Chrome');drawHeard();return}
+ if(!isOnline()){earUI(OFF_VOICE);drawHeard();return}
+ if(!SR){earUI(NO_SR);drawHeard();return}
  stopMic(true);hush();$('gem').classList.add('hidden');
- hearing=true;earSince=Date.now();earUI();drawHeard();earSession();
+ hearing=true;earSince=Date.now();earUI();drawHeard();
+ const me=++listenSeq,ok=await askMic();
+ if(!hearing||me!==listenSeq)return;
+ if(!ok)return stopListen(micErr('not-allowed'));
+ earSession();
 }
 function closeHeard(){stopListen();flushHeard();$('heard').classList.add('hidden')}
-$('hBig').onclick=()=>{const t=$('hText').classList.contains('ph2')?'':$('hText').textContent.trim();if(!t){toast('🎙️ لا يوجد نص بعد · Nothing heard yet');return}stopListen();showBig(t)};
+$('hBig').onclick=()=>{const t=$('hText').classList.contains('ph2')?'':$('hText').textContent.trim();if(!t){toast('🎙️ لا يوجد نص بعد','🎙️ Nothing heard yet');return}stopListen();showBig(t)};
 $('listen').onclick=()=>hearing?stopListen():startListen();
 $('hX').onclick=closeHeard;
 $('hClr').onclick=()=>{heardText='';if(hearing){const r=ear;ear=null;if(r)try{r.abort()}catch(e){}clearTimeout(earT);earT=setTimeout(earSession,250)}drawHeard()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopListen()});
 
-/* ---------- UI state ---------- */
+/* ---------- Sign display ---------- */
 let cur=null,miss=0,shown=null,handSeen=false;
 const stab=stabilizer(),smoothL=smoother(),smoothW=smoother();
+function showSub(main,sub){if($('tAr').textContent!==main)$('tAr').textContent=main;if($('tEn').textContent!==sub)$('tEn').textContent=sub}
 function setUI(k,conf=0,progress=0){
  const done=!!k&&k===cur;
- if(k!==shown){
-  document.querySelectorAll('.r').forEach(e=>e.classList.remove('act'));
-  if(k)$('g_'+k).classList.add('act');
-  shown=k;
- }
- const ar=k?G[k].ar:'…';
- if($('tAr').textContent!==ar)$('tAr').textContent=ar;
+ if(k!==shown){document.querySelectorAll('.r').forEach(e=>e.classList.remove('act'));if(k)$('g_'+k).classList.add('act');shown=k}
+ if(!k)showSub('…',T('أظهر إشارة بيدك','Show a hand sign'));
+ else{const mine=tr(G[k].w,ui),out=tr(G[k].w);showSub(out,done?(outLang===ui?'':mine):T('ثبّت يدك…','Hold still…'))}
  $('tAr').classList.toggle('wait',!!k&&!done);
- $('tEn').textContent=k?(done?G[k].en:'ثبّت يدك… · Hold still'):'Show a hand sign';
  $('cNum').textContent=conf+'%';$('cBar').style.width=conf+'%';
  $('hBar').style.width=Math.round(progress*100)+'%';
 }
-function resetSigns(){handSeen=false;stab.reset();smoothL.reset();smoothW.reset();cur=null;miss=0;setUI(null)}
+function resetSigns(){handSeen=false;stab.reset();smoothL.reset();smoothW.reset();cur=null;miss=0;const c=$('cv');c.getContext('2d').clearRect(0,0,c.width,c.height);setUI(null)}
 function celebrate(){pulseFrame(1300);[$('tAr'),$('tEn')].forEach(e=>{e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')});if(navigator.vibrate)try{navigator.vibrate(35)}catch(e){}}
 function onResults(res){
- if(!running||demo)return;
+ if(!running||paused)return;
  const cv=$('cv'),v=$('vid');
  if(cv.width!==v.videoWidth||cv.height!==v.videoHeight){cv.width=v.videoWidth;cv.height=v.videoHeight}
  const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
@@ -867,104 +1107,70 @@ function onResults(res){
  }else if(++miss>3){smoothL.reset();smoothW.reset()}
  if(L){
   const W=cv.width,H=cv.height;
-  c.lineWidth=3;c.lineCap='round';c.strokeStyle='#60A5FA';c.shadowColor='rgba(37,99,235,.9)';c.shadowBlur=10;
-  CONN.forEach(([a,b])=>{c.beginPath();c.moveTo(L[a].x*W,L[a].y*H);c.lineTo(L[b].x*W,L[b].y*H);c.stroke()});
-  c.fillStyle='#fff';
-  L.forEach(p=>{c.beginPath();c.arc(p.x*W,p.y*H,4.5,0,7);c.fill()});
+  c.lineWidth=3;c.lineCap='round';c.strokeStyle='#60A5FA';c.beginPath();
+  CONN.forEach(([a,b])=>{c.moveTo(L[a].x*W,L[a].y*H);c.lineTo(L[b].x*W,L[b].y*H)});c.stroke();
+  c.fillStyle='#fff';c.beginPath();
+  L.forEach(p=>{c.moveTo(p.x*W+4,p.y*H);c.arc(p.x*W,p.y*H,4,0,7)});c.fill();
  }
  const st=stab.push(g,score,performance.now());
  cur=st.cur;
- const paused=!!openId(); /* no sentence building or auto voice behind a popup */
  const k=st.cand||cur;
  setUI(k,st.cand?st.conf:0,st.cand?(st.cand===cur?1:st.progress):0);
- if(st.commit){celebrate();if(!paused)addWord(st.commit)}
- if(cur&&g===cur&&!paused&&!holdU&&cur!==lastSpoken&&Date.now()-lastSpeak>=2500)speak(cur);
+ if(st.commit){celebrate();addWord(st.commit)}
+ if(cur&&g===cur&&!holdU&&cur!==lastSpoken&&Date.now()-lastSpeak>=2500)speak(cur);
 }
 
-/* ---------- Quick phrases (shown while the conversation is empty) ---------- */
-function quickState(){$('quick').classList.toggle('hidden',!!($('feed').children.length||words.length||demo)||!$('heard').classList.contains('hidden')||!$('gem').classList.contains('hidden'))}
-document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>{
- const ar=b.textContent;
- addBubble('sign',ar,'جملة سريعة · Quick phrase');lastResult=ar;
- utter(ar,b.dataset.en,true,true);pulseFrame(1300);quickState();
-});
+/* ---------- Quick phrases ---------- */
+function usePhrase(i){
+ 
+ const lang=outLang,text=tr(PHRASES[i],lang);
+ addBubble('sign',text,[lang==='ar'?'جملة سريعة':PHRASES[i][0],lang==='en'?'Quick phrase':PHRASES[i][1]],lang);
+ lastResult={text,lang};utter(text,lang,true,true);pulseFrame(1300);quickState();
+ if(openId()==='modal')toast('✓ أضيفت إلى المحادثة','✓ Added to the conversation');
+}
+function renderQuick(){
+ ['quick','quick2'].forEach(id=>{
+  const box=$(id);box.querySelectorAll('button').forEach(b=>b.remove());
+  PHRASES.forEach((p,i)=>{const b=mk('button','',p[0],p[1]);b.onclick=()=>usePhrase(i);box.append(b)});
+ });
+}
+function quickState(){$('quick').classList.toggle('hidden',!!($('feed').children.length||words.length)||!$('heard').classList.contains('hidden')||!$('gem').classList.contains('hidden'))}
 
-/* ---------- Demo mode: a clearly labelled simulation, independent of camera, light and network ---------- */
-const DEMO=[{ar:'مرحباً',en:'Hello',e:'🖐️',c:97},{ar:'أحتاج',en:'I need',e:'🤲',c:95},{ar:'مساعدة',en:'Help',e:'✊',c:96}];
-let demo=0,demoSeq=0;
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function demoView(ar,en,conf,progress,done){
- $('tAr').textContent=ar;$('tAr').classList.toggle('wait',!done);$('tEn').textContent=en;
- $('cNum').textContent=conf+'%';$('cBar').style.width=conf+'%';$('hBar').style.width=progress*100+'%';
-}
-function demoUI(on){
- $('demoBtn').classList.toggle('on',on);$('demoBtn').setAttribute('aria-pressed',on);$('demoBtn').textContent=on?'إيقاف':'تجربة حية';
- $('vp').classList.toggle('demoing',on);
-}
-function stopDemo(){
- if(!demo)return;
- demo=0;demoUI(false);hush();resetSigns();lastSpoken=null;renderSent();
-}
-async function startDemo(){
- closePop();closeHeard();resetSentence();resetSigns();
- const me=demo=++demoSeq,alive=()=>demo===me;
- demoUI(true);demoView('…','Simulation',0,0,false);$('sentW').innerHTML='';refresh();
- for(const w of DEMO){
-  await wait(350);if(!alive())return;
-  for(let i=1;i<=10;i++){ /* half a second of "holding the sign" */
-   demoView(w.ar,'محاكاة · Simulation',Math.round(w.c*(.55+.045*i)),i/10,false);
-   await wait(55);if(!alive())return;
-  }
-  demoView(w.ar,w.en+' · محاكاة',w.c,1,true);celebrate();
-  const chip=document.createElement('span');chip.className='w';chip.textContent=w.e+' '+w.ar;$('sentW').append(chip);scrollTalk();
-  await wait(550);if(!alive())return;
- }
- const ar='مرحباً، أحتاج مساعدة.';
- addBubble('sign',ar,'تجربة حية (محاكاة) · Demo');lastResult=ar;$('sentW').innerHTML='';
- const spoke=utter(ar,'Hello, I need help.',true,true);
- /* keep the demo on screen until the sentence has been read */
- const t0=Date.now();await wait(1800);
- while(alive()&&spoke&&talkU&&Date.now()-t0<9000)await wait(200);
- if(!alive())return;
- demo=0;demoUI(false);resetSigns();lastSpoken=null;renderSent();
-}
-$('demoBtn').onclick=()=>demo?stopDemo():startDemo();
-
-/* ---------- Live status: dynamic island, glow, dock indicators ---------- */
+/* ---------- Live status: dynamic island, glow, indicators ---------- */
 function refresh(){
- if($('live').classList.contains('hidden'))return;
+ if(lv||$('glive').classList.contains('listen')){energy*=.82;$('glive').style.setProperty('--lvl',(talkU?.35+.65*energy:energy).toFixed(2))}
+ else $('glive').style.setProperty('--lvl',0);
+ if(!onLive()||openId())return;
  quickState();
- const talking=!!talkU, thinking=askBusy||chatBusy;
- const text=demo?(talking?'محاكاة · ينطق':'وضع المحاكاة'):talking?'ينطق الآن':hearing?'يستمع إليك':thinking?'Gemini يفكر…':!camOn?'الكاميرا متوقفة':!$('retry').classList.contains('hidden')&&!$('ov').classList.contains('hidden')?'الكاميرا غير جاهزة':!running||!$('ov').classList.contains('hidden')?'جارٍ التجهيز…':cur?'تم التعرف':handSeen?'يقرأ يدك…':'أظهر يدك';
- if($('isT').textContent!==text)$('isT').textContent=text;
- $('vp').classList.toggle('hot',!!demo||talking||hearing||thinking||handSeen);
+ const talking=!!talkU,over=!$('ov').classList.contains('hidden'),failed=over&&!$('retry').classList.contains('hidden');
+ const s=talking?['ينطق الآن','Speaking']:hearing?['يستمع إليك','Listening']:askBusy?['Gemini يفكر…','Thinking…']:!camOn?['الكاميرا متوقفة','Camera off']:failed?['الكاميرا غير جاهزة','Camera not ready']:!running||over?['جارٍ التجهيز…','Preparing…']:cur?['تم التعرف','Recognised']:handSeen?['يقرأ يدك…','Reading…']:['أظهر يدك','Show your hand'];
+ const text=T(s[0],s[1]);if($('isT').textContent!==text)$('isT').textContent=text;
+ $('vp').classList.toggle('hot',talking||hearing||askBusy||handSeen);
  $('camBtn').classList.toggle('act',camOn&&running);
  $('listen').classList.toggle('act',hearing);
  $('speak').classList.toggle('act',talking);
- $('ask').classList.toggle('act',openId()==='chat'||thinking);
 }
 setInterval(refresh,150);
 
-/* ---------- Live waveform (animated from speech events; browsers expose no TTS audio) ---------- */
+/* ---------- Waveform (animated from speech events; browsers expose no speech audio) ---------- */
 let amp=.06,phase=0,lastDraw=0;
 function wave(now){
+ if(!onLive()||openId()||document.hidden){setTimeout(()=>requestAnimationFrame(wave),300);return}
  requestAnimationFrame(wave);
- const c=$('wave');if(!c.clientWidth||now-lastDraw<30)return;lastDraw=now;
- const k=Math.min(2,window.devicePixelRatio||1),w=Math.round(c.clientWidth*k),h=Math.round(c.clientHeight*k);
+ const active=!!talkU||hearing;
+ if(now-lastDraw<(active?33:100))return;lastDraw=now;
+ const c=$('wave');if(!c.clientWidth)return;
+ const k=Math.min(1.5,window.devicePixelRatio||1),w=Math.round(c.clientWidth*k),h=Math.round(c.clientHeight*k);
  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
- const active=!!talkU||hearing,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const target=talkU?.5+.45*energy:hearing?.18+.7*energy:.06;
- amp+=(target-amp)*.18;energy*=.9;if(!still)phase+=active?.2:.035;
+ amp+=(target-amp)*.18;energy*=.9;phase+=active?.2:.1;
  const x=c.getContext('2d');x.clearRect(0,0,w,h);
  const grad=x.createLinearGradient(0,0,w,0),cols=hearing?['#bf5af2','#8e4ff0','#5e5ce6']:['#64d2ff','#0a84ff','#bf5af2'];
  cols.forEach((col,i)=>grad.addColorStop(i/2,col));
  x.strokeStyle=grad;x.lineCap='round';
- for(let n=0;n<3;n++){
+ for(let n=0;n<(active?3:2);n++){
   x.beginPath();x.lineWidth=(2.2-n*.55)*k;x.globalAlpha=1-n*.3;
-  for(let i=0;i<=w;i+=3*k){
-   const t=i/w,env=Math.sin(Math.PI*t)**2,y=h/2+Math.sin(t*(11+n*4)+phase*(1+n*.35)+n*2)*env*amp*(h/2-2*k)*(1-n*.2);
-   i?x.lineTo(i,y):x.moveTo(i,y);
-  }
+  for(let i=0;i<=w;i+=4*k){const t=i/w,env=Math.sin(Math.PI*t)**2,y=h/2+Math.sin(t*(11+n*4)+phase*(1+n*.35)+n*2)*env*amp*(h/2-2*k)*(1-n*.2);i?x.lineTo(i,y):x.moveTo(i,y)}
   x.stroke();
  }
  x.globalAlpha=1;
@@ -972,28 +1178,37 @@ function wave(now){
 requestAnimationFrame(wave);
 
 /* ---------- Camera + MediaPipe ---------- */
-let hands=null,stream=null,running=false,busy=false,run=0,facing='user',torch=false,camOn=true;
+let hands=null,stream=null,running=false,busy=false,run=0,facing='user',torch=false,camOn=true,paused=false,lastSend=0;
+const lowPower=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 function showErr(ar,en,retry=true){
- $('ov').classList.remove('hidden');$('ovT').textContent=ar;$('ovE').textContent=en;
+ $('ov').classList.remove('hidden');setT($('ovT'),ar,en);
  $('retry').classList.toggle('hidden',!retry);$('spin').classList.toggle('hidden',retry);
 }
-function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+/* hand tracking runs only while the camera screen is really in front of the user */
+const wanted=()=>onLive()&&!openId()&&!document.hidden;
+function syncCam(){
+ const p=!wanted();if(p===paused)return;paused=p;
+ if(!stream)return;
+ stream.getVideoTracks().forEach(t=>t.enabled=!p);
+ const v=$('vid');
+ if(p){v.pause();resetSigns()}else v.play().catch(()=>{});
+}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.crossOrigin='anonymous';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)})}
 async function start(){
  const me=++run; /* a newer start() or stop() cancels this one */
  showErr('جارٍ تشغيل الكاميرا والنموذج…','Starting camera and AI model…',false);
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)
-  return showErr('المتصفح لا يدعم الكاميرا أو الصفحة غير آمنة','Camera unavailable. Open this page over HTTPS or localhost in a modern browser.');
- try{
-  if(!window.Hands)await loadScript(CDN+'hands.js');
- }catch(e){if(me!==run)return;return showErr('تعذّر تحميل مكتبة MediaPipe. تأكد من اتصال الإنترنت.','Could not load MediaPipe. Check your internet connection.')}
+  return showErr('الكاميرا غير متاحة. افتح التطبيق عبر HTTPS في متصفح حديث.','Camera unavailable. Open over HTTPS in a modern browser.');
+ try{if(!window.Hands)await loadScript(CDN+'hands.js')}
+ catch(e){if(me!==run)return;return showErr('تعذّر تحميل نموذج تتبّع اليد. شغّل الكاميرا مرة واحدة مع الإنترنت ليعمل بعدها بدونه.','Could not load the hand model. Open the camera once while online so it can work offline.')}
  if(me!==run)return;
  let media;
  try{
-  media=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:960},height:{ideal:720},facingMode:{ideal:facing}},audio:false});
+  media=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:lowPower?640:960},height:{ideal:lowPower?480:720},facingMode:{ideal:facing}},audio:false});
  }catch(e){
   if(me!==run)return;
   const n=e.name;
-  if(n==='NotAllowedError'||n==='SecurityError')return showErr('تم رفض إذن الكاميرا. اسمح بالوصول من أيقونة القفل في شريط العنوان ثم أعد المحاولة.','Camera permission was blocked. Allow access from the lock icon in the address bar, then retry.');
+  if(n==='NotAllowedError'||n==='SecurityError')return showErr('تم رفض إذن الكاميرا. اسمح به من الإعدادات ثم أعد المحاولة.','Camera permission was blocked. Allow it in settings, then retry.');
   if(n==='NotFoundError'||n==='OverconstrainedError')return showErr('لم يتم العثور على كاميرا.','No camera found on this device.');
   return showErr('الكاميرا مستخدمة من تطبيق آخر أو حدث خطأ.','The camera is busy in another app, or an error occurred.');
  }
@@ -1007,44 +1222,151 @@ async function start(){
  try{
   if(!hands){
    hands=new Hands({locateFile:f=>CDN+f});
-   hands.setOptions({maxNumHands:1,modelComplexity:1,minDetectionConfidence:.7,minTrackingConfidence:.65,selfieMode:false});
+   hands.setOptions({maxNumHands:1,modelComplexity:lowPower?0:1,minDetectionConfidence:.7,minTrackingConfidence:.65,selfieMode:false});
    hands.onResults(onResults);
   }
  }catch(e){return showErr('فشل تشغيل نموذج تتبّع اليد.','Failed to start the hand-tracking model.')}
- running=true;loop(me);
+ running=true;paused=false;syncCam();loop(me);
 }
 async function loop(me){
  if(!running||me!==run)return;
- if(!busy&&$('vid').readyState>=2){busy=true;try{await hands.send({image:$('vid')})}catch(e){console.error(e)}busy=false}
+ syncCam();
+ if(paused){setTimeout(()=>loop(me),300);return}
+ const now=performance.now();
+ if(!busy&&now-lastSend>=(lowPower?60:33)&&$('vid').readyState>=2){busy=true;lastSend=now;try{await hands.send({image:$('vid')})}catch(e){console.error(e)}busy=false}
  requestAnimationFrame(()=>loop(me));
 }
-function stop(){run++;running=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;
- const cv=$('cv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);
+function stop(){run++;running=false;paused=false;if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;
  hush();resetSigns();lastSpoken=null}
 
-$('launch').onclick=()=>{
- if(canTalk)speechSynthesis.speak(new SpeechSynthesisUtterance('')); /* unlocks speech on iOS */
- camOn=true;$('camBtn').classList.remove('off');$('home').classList.add('hidden');$('live').classList.remove('hidden');document.body.classList.add('cam-on');scrollTo(0,0);start();
-};
-$('back').onclick=()=>{stopDemo();closePop();closeHeard();clearTalk();resetSentence();stop();$('rIn').value='';$('toast').classList.remove('on');$('live').classList.add('hidden');document.body.classList.remove('cam-on');$('home').classList.remove('hidden');scrollTo(0,0)};
+function goLive(){
+ camOn=true;$('camBtn').classList.remove('off');$('home').classList.add('hidden');$('live').classList.remove('hidden');navState();pushNav();start();
+}
+function goHome(){
+ closePop();closeHeard();clearTalk();resetSentence();stop();$('rIn').value='';$('toast').classList.remove('on');
+ $('live').classList.add('hidden');$('home').classList.remove('hidden');navState();greet();
+}
+$('launch').onclick=goLive;
+const GREETING=['مرحباً بكم في تطبيق نُطق AI، حيث تتحول لغة الأيدي إلى صوت مسموع.','Welcome to Nutq AI, where the language of hands becomes a voice you can hear.'];
+$('voiceTest').onclick=()=>utter(T(...GREETING),ui,true,true);
 $('retry').onclick=()=>{stop();start()};
 $('camBtn').onclick=()=>{
- stopDemo();
+ 
  camOn=!camOn;$('camBtn').classList.toggle('off',!camOn);
  if(camOn)start();
- else{stop();showErr('الكاميرا متوقفة','Camera is off. Tap the camera button to resume.',false);$('spin').classList.add('hidden')}
+ else{stop();showErr('الكاميرا متوقفة. اضغط زر الكاميرا للمتابعة.','Camera is off. Tap the camera button to resume.',false);$('spin').classList.add('hidden')}
 };
 $('flip').onclick=()=>{
- stopDemo();
- if(!camOn){toast('📷 شغّل الكاميرا أولاً · Turn the camera on first');return}
+ 
+ if(!camOn){toast('📷 شغّل الكاميرا أولاً','📷 Turn the camera on first');return}
  facing=facing==='user'?'environment':'user';stop();start();
 };
 $('flash').onclick=async()=>{
  const vt=stream&&stream.getVideoTracks()[0],caps=vt&&vt.getCapabilities?vt.getCapabilities():{};
- if(!vt||!caps.torch){toast('🔦 الفلاش يعمل مع الكاميرا الخلفية فقط · Flash needs the rear camera');return}
+ if(!vt||!caps.torch){toast('🔦 الفلاش يعمل مع الكاميرا الخلفية فقط','🔦 Flash needs the rear camera');return}
  try{await vt.applyConstraints({advanced:[{torch:!torch}]});torch=!torch;$('flash').classList.toggle('on',torch)}
- catch(e){toast('🔦 تعذّر تشغيل الفلاش · Could not toggle flash')}
+ catch(e){toast('🔦 تعذّر تشغيل الفلاش','🔦 Could not toggle the flash')}
 };
+
+/* release the microphone, the voice and the camera processing when the app goes to the background */
+function sleep(){stopListen();stopMic(true);stopLive();hush();syncCam()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sleep();else{syncCam();greet()}});
+addEventListener('pagehide',sleep);
+
+/* ---------- Online / Offline switch ---------- */
+function netUI(){
+ const on=isOnline(),lost=netPref&&!on;
+ document.querySelectorAll('[data-net]').forEach(b=>{
+  b.classList.toggle('on',on);b.classList.toggle('lost',lost);b.classList.toggle('off',!netPref);
+  b.querySelector('i').textContent=on?'🌐':'📴';setT(b.querySelector('span'),on?'متصل':'أوفلاين',on?'Online':'Offline');
+  b.dataset.lar=on?'الوضع متصل، اضغط للتبديل':'الوضع أوفلاين، اضغط للتبديل';b.dataset.len=on?'Online mode, tap to switch':'Offline mode, tap to switch';
+  b.setAttribute('aria-label',T(b.dataset.lar,b.dataset.len));b.setAttribute('aria-pressed',on);
+ });
+ document.querySelectorAll('[data-off]').forEach(e=>{
+  e.classList.toggle('hidden',on);
+  setT(e,lost?'📴 انقطع الإنترنت · التطبيق يعمل حالياً بدون إنترنت':'📴 التطبيق يعمل حالياً بدون إنترنت',lost?'📴 Connection lost · the app is working offline':'📴 The app is currently working offline');
+ });
+ if(!lv)lvUI('');
+}
+/* called after every change of mode or network: cut anything that needs the server */
+function netChanged(wasOn){
+ const on=isOnline();
+ if(!on){
+  if(askCtl)askCtl.abort();if(chatCtl)chatCtl.abort(); /* both fall back to the local answer */
+  if(lv)stopLive(...OFF_VOICE);
+  if(hearing)stopListen(OFF_VOICE);
+  if(recOn){stopMic(true);micMsg(...OFF_VOICE)}
+  if(wasOn)hush();
+ }
+ netUI();
+ if(on!==wasOn)toast(on?'🌐 الوضع المتصل: ترجمة Gemini الذكية':'📴 التطبيق يعمل حالياً بدون إنترنت',on?'🌐 Online: Gemini smart translation':'📴 The app is now working offline');
+}
+let netWas=true;
+function syncNet(){const was=netWas;netWas=isOnline();netChanged(was)}
+document.querySelectorAll('[data-net]').forEach(b=>b.onclick=()=>{
+ 
+ const noNet=navigator.onLine===false;
+ netPref=noNet?true:!netPref;store('nutq-net',netPref?'on':'off');syncNet();
+ if(noNet)toast('📡 لا يوجد إنترنت، سيعود الاتصال تلقائياً','📡 No network, it will reconnect automatically');
+});
+addEventListener('online',syncNet);addEventListener('offline',syncNet);
+
+/* ---------- Greeting, language and theme ---------- */
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+function greet(){const h=new Date().getHours(),m=h>=4&&h<12;$('greet').textContent=m?T('صباح الخير ☀️','Good Morning ☀️'):T('مساء الخير 🌙','Good Evening 🌙')}
+setInterval(greet,60000);
+function renderTips(){
+ const html=list=>list.map(t=>`<article class="tip"><i>${t.i}</i><h3>${T(...t.t)}</h3><p>${T(...t.p)}</p></article>`).join('');
+ $('tipsHome').innerHTML=html(TIPS.slice(0,2));$('tipsModal').innerHTML=html(TIPS);
+}
+function renderGuide(){
+ $('gl').innerHTML=Object.entries(G).map(([k,v])=>`<div class="r" id="g_${k}"><em>${v.e}</em><span dir="auto">${tr(v.w)}</span>${outLang===ui?'':`<small dir="auto">${tr(v.w,ui)}</small>`}<span class="how">${T(...v.h)}</span></div>`).join('');
+ shown=null;
+}
+function renderOut(){
+ document.querySelectorAll('[data-out]').forEach(s=>{
+  s.textContent='';CODES.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent='🌐 '+T(LANGS[c][1],LANGS[c][2]);s.append(o)});s.value=outLang;
+ });
+}
+function applyUI(){
+ const d=document.documentElement;d.lang=ui;d.dir=ui==='ar'?'rtl':'ltr';
+ document.title=T('نُطق AI','Nutq AI');
+ document.querySelectorAll('[data-ar]').forEach(e=>e.textContent=T(e.dataset.ar,e.dataset.en));
+ document.querySelectorAll('[data-lar]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.lar,e.dataset.len)));
+ document.querySelectorAll('[data-par]').forEach(e=>e.placeholder=T(e.dataset.par,e.dataset.pen));
+ document.querySelectorAll('[data-l]').forEach(e=>e.classList.toggle('on',e.dataset.l===ui));
+ renderOut();renderTips();renderGuide();greet();netUI();renderSent();setUI(cur);refresh();
+}
+function setOut(code){
+ outLang=code;renderOut();renderGuide();lastSpoken=null;
+ renderSent();setUI(cur);
+ if(hearing){stopListen();startListen()}
+ if(lv){stopLive();startLive()}
+}
+document.querySelectorAll('[data-out]').forEach(s=>s.onchange=()=>{outChosen=true;store('nutq-out',s.value);setOut(s.value)});
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
+ ui=ui==='ar'?'en':'ar';store('nutq-ui',ui);
+ if(!outChosen)outLang=ui;
+ applyUI();
+});
+function setTheme(t){document.body.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='light'?'#e6e6ea':'#000000';store('nutq-theme',t)}
+document.querySelectorAll('[data-theme-btn]').forEach(b=>b.onclick=()=>setTheme(document.body.dataset.theme==='dark'?'light':'dark'));
+
+/* ---------- Start ---------- */
+{
+ const t=store('nutq-theme');if(t==='light'||t==='dark')setTheme(t);
+ if(store('nutq-ui')==='en')ui='en';
+ netPref=store('nutq-net')!=='off';netWas=isOnline();
+ const o=store('nutq-out');if(CODES.includes(o)){outLang=o;outChosen=true}else outLang=ui;
+ renderQuick();micUI(false);lvUI('');applyUI();navState();
+}
+
+/* ---------- Service worker: network first, so new deployments show up at once ---------- */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ addEventListener('load',()=>navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).then(r=>{
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
+ }).catch(()=>{}));
+}
 </script>
 </body>
 </html>
